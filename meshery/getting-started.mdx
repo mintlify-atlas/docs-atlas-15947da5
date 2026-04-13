@@ -1,0 +1,181 @@
+---
+title: "Install and launch Meshery in your environment"
+description: "Step-by-step guide to installing Meshery using mesheryctl, Docker, or Helm, connecting clusters, and running your first infrastructure design."
+---
+
+Meshery runs anywhere Kubernetes runs. You can install it on your local machine using Docker, deploy it into an existing cluster with Helm, or use the `mesheryctl` CLI to bootstrap the full stack with a single command. Once running, Meshery automatically connects to your Kubernetes context, deploys Meshery Operator, and starts synchronizing cluster state through MeshSync.
+
+<Note>
+  **Minimum requirements:** Kubernetes 1.22+ or Docker Desktop 4.x. For Helm installs, Helm 3.x is required. The Meshery Server container requires at least 512 MB of available memory.
+</Note>
+
+## Installation methods
+
+<Tabs>
+  <Tab title="mesheryctl">
+    `mesheryctl` is the recommended way to install and manage Meshery. It bootstraps all required containers or Kubernetes resources in one command and provides a full CLI for ongoing management.
+
+    <Steps>
+      <Step title="Install mesheryctl">
+        Run the install script to download and configure `mesheryctl`:
+
+        ```bash
+        curl -L https://meshery.io/install | bash -
+        ```
+
+        On macOS or Linux, you can also install with Homebrew:
+
+        ```bash
+        brew install mesheryctl
+        ```
+
+        On Windows, download the binary from the [Meshery releases page](https://github.com/layer5io/meshery/releases/) and add it to your `PATH`.
+      </Step>
+      <Step title="Start Meshery">
+        Launch Meshery against your current Kubernetes context:
+
+        ```bash
+        mesheryctl system start
+        ```
+
+        Meshery detects your active `kubeconfig` context and deploys the necessary components. The Meshery UI opens automatically in your browser at `http://localhost:9081`.
+      </Step>
+      <Step title="Verify the deployment">
+        Confirm that all components are healthy:
+
+        ```bash
+        mesheryctl system check
+        ```
+
+        You should see `meshery`, `meshery-operator`, and `meshsync` all reporting a healthy status.
+      </Step>
+      <Step title="Connect a cluster">
+        If you want to connect an additional cluster, configure the context first:
+
+        ```bash
+        # Amazon EKS
+        mesheryctl system config eks
+
+        # Google GKE
+        mesheryctl system config gke --token PATH_TO_TOKEN
+
+        # Azure AKS
+        mesheryctl system config aks
+        ```
+
+        Then restart to apply the new context:
+
+        ```bash
+        mesheryctl system start
+        ```
+      </Step>
+    </Steps>
+
+    <Tip>
+      To stop Meshery without disconnecting the cluster connection, run `mesheryctl system stop`. Meshery Operator remains in the cluster until the connection is explicitly removed.
+    </Tip>
+  </Tab>
+  <Tab title="Docker Desktop Extension">
+    The Meshery Docker Desktop Extension installs Meshery as a Docker extension and surfaces the full Meshery UI inside Docker Desktop. This is the easiest path on macOS and Windows developer machines.
+
+    <Steps>
+      <Step title="Install the extension">
+        Run this command from any terminal with Docker available:
+
+        ```bash
+        docker extension install meshery/docker-extension-meshery:stable-latest
+        ```
+
+        Alternatively, search for "Meshery" in the **Extensions Marketplace** inside Docker Desktop and click **Install**.
+      </Step>
+      <Step title="Open Meshery in Docker Desktop">
+        Once installed, click the **Meshery** icon in the Docker Desktop sidebar. The Meshery UI loads directly inside Docker Desktop.
+      </Step>
+      <Step title="Connect your cluster">
+        Meshery automatically detects your Docker Desktop Kubernetes cluster if it is enabled. To enable it, go to **Settings → Kubernetes → Enable Kubernetes** in Docker Desktop, then restart Docker Desktop.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="Helm chart">
+    Deploy Meshery into an existing Kubernetes cluster using the official Helm chart. This approach gives you full control over namespace, values, and upgrade lifecycle.
+
+    <Steps>
+      <Step title="Add the Meshery Helm repository">
+        ```bash
+        helm repo add meshery https://meshery.io/charts/
+        helm repo update
+        ```
+      </Step>
+      <Step title="Create the namespace">
+        ```bash
+        kubectl create namespace meshery
+        ```
+      </Step>
+      <Step title="Install the chart">
+        ```bash
+        helm install meshery meshery/meshery -n meshery
+        ```
+
+        To pin a specific version:
+
+        ```bash
+        helm install meshery meshery/meshery --version 2.1.2 -n meshery
+        ```
+      </Step>
+      <Step title="Access the Meshery UI">
+        Port-forward the Meshery Server service to access the UI locally:
+
+        ```bash
+        kubectl port-forward svc/meshery 9081:9081 -n meshery
+        ```
+
+        Then open `http://localhost:9081` in your browser.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="Kubernetes manifest">
+    You can also install Meshery directly from its Kubernetes manifests using `kubectl` and the install script.
+
+    <Steps>
+      <Step title="Run the Kubernetes install script">
+        ```bash
+        curl -L https://meshery.io/install | PLATFORM=kubernetes bash -
+        ```
+
+        The script generates the required manifests and applies them to your current Kubernetes context.
+      </Step>
+      <Step title="Start Meshery">
+        After the manifests are applied, start the Meshery system:
+
+        ```bash
+        mesheryctl system start
+        ```
+      </Step>
+      <Step title="Access the Meshery UI">
+        Port-forward or configure an Ingress to expose the `meshery` service. By default, Meshery listens on port `9081`.
+
+        ```bash
+        kubectl port-forward svc/meshery 9081:9081 -n meshery
+        ```
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
+
+## After installation
+
+Once Meshery is running, you can:
+
+- **Design infrastructure** — Open Kanvas from the left navigation to start building visual designs with drag-and-drop Kubernetes components.
+- **Import existing configs** — Use **Design → Import** to bring in existing Helm charts, Kubernetes manifests, or Docker Compose files.
+- **Run a performance test** — Navigate to **Performance** and create a new test profile against a running service to capture baseline metrics.
+- **Browse the catalog** — Visit **Catalog** to access 400+ pre-built design patterns and deploy them directly to your cluster.
+
+<CardGroup cols={2}>
+  <Card title="Meshery Operator" icon="gear" href="/meshery/operator">
+    Understand how Meshery Operator and MeshSync manage cluster discovery.
+  </Card>
+  <Card title="Integrations" icon="plug" href="/meshery/integrations">
+    Connect Meshery to Prometheus, Grafana, Istio, and 350+ other tools.
+  </Card>
+</CardGroup>

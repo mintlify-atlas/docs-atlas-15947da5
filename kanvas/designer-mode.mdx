@@ -1,0 +1,91 @@
+---
+title: "Kanvas Designer: drag-and-drop infrastructure design"
+description: "Design cloud native infrastructure visually with Kanvas Designer. Use thousands of versioned Kubernetes and cloud components with no YAML required."
+---
+
+Kanvas Designer is the visual authoring environment for cloud native infrastructure. Instead of writing Kubernetes manifests by hand, you drag components from a palette onto a canvas, wire them together, configure their properties, and export the result in any format your pipeline requires. Designer works for greenfield designs and for importing existing infrastructure-as-code, giving your whole team a single visual source of truth.
+
+## Key features
+
+<CardGroup cols={2}>
+  <Card title="Drag-and-drop component palette" icon="hand-pointer">
+    Choose from thousands of versioned components representing Kubernetes resources, cloud services, and integrations across 350+ built-in models. Every component carries its schema so properties are validated as you configure them.
+  </Card>
+  <Card title="Context-aware designs" icon="sitemap">
+    Organize workloads using namespaces, apply role bindings and policies, and group related resources into logical layers. Designer understands Kubernetes semantics so configurations stay accurate.
+  </Card>
+  <Card title="Import existing configs" icon="file-import">
+    Bring in a Kubernetes manifest, Helm chart, Kustomize overlay, or Docker Compose file and Kanvas renders it as an editable visual design. No need to start from scratch.
+  </Card>
+  <Card title="GitOps integration" icon="code-branch">
+    Trigger deployments from pull requests, receive visual snapshots of your designs directly in GitHub PRs, and integrate with ArgoEvents, Flux sync, or webhooks.
+  </Card>
+  <Card title="Role binding and policy management" icon="shield">
+    Configure RBAC, service accounts, and OPA policies directly on the canvas. Designer surfaces the relationships between resources so access controls are easy to reason about.
+  </Card>
+  <Card title="Whiteboarding tools" icon="pencil">
+    Annotate your designs with freehand drawing, shapes, text, and connectors. Use layers to show, hide, and group objects — ideal for presenting architecture decisions or phased rollouts.
+  </Card>
+</CardGroup>
+
+## Creating your first design
+
+<Steps>
+  <Step title="Open Designer">
+    In Meshery, navigate to **Kanvas** and select the **Designer** tab. A blank canvas opens with the component palette on the left side.
+  </Step>
+  <Step title="Add components from the palette">
+    Search for a component by name or browse by category. Drag a component — for example, a `Deployment` — onto the canvas. A configuration panel appears on the right where you can set the component's properties.
+  </Step>
+  <Step title="Connect components">
+    Draw a relationship edge between components to express dependencies or network flows. Designer validates the relationship type based on Kubernetes semantics and highlights any mismatches.
+  </Step>
+  <Step title="Organize with namespaces and layers">
+    Group related components into a namespace container. Use layers to separate concerns — for example, one layer for networking resources and another for application workloads.
+  </Step>
+  <Step title="Validate your design">
+    Click **Validate** to run static checks across all components. Designer flags incomplete or inconsistent configuration before you deploy or export.
+  </Step>
+  <Step title="Export or deploy">
+    Export your design in the format you need, or click **Deploy** to apply it directly to a connected Kubernetes cluster. See [Operator mode](/kanvas/operator-mode) to monitor the running deployment.
+  </Step>
+</Steps>
+
+<Tip>
+  Not starting from scratch? Browse the cloud native catalog for 400+ pre-built patterns covering common deployment scenarios — circuit breakers, multi-cluster federation, mutual TLS, and more. Clone any pattern to use it as a starting point for your design.
+</Tip>
+
+## Export formats
+
+Designer can export any design in multiple formats. All exports are based on the latest saved version of your design.
+
+<CardGroup cols={2}>
+  <Card title="Kubernetes manifest" icon="file-code">
+    Plain YAML manifests ready to apply with `kubectl`. Useful for integrating with any Kubernetes-native CI/CD system.
+  </Card>
+  <Card title="Helm chart" icon="package">
+    A fully structured Helm chart with `Chart.yaml`, `values.yaml`, and templates. Ideal for parameterized, repeatable deployments.
+  </Card>
+  <Card title="Docker Compose" icon="docker">
+    A `docker-compose.yml` file for local development or environments that don't use Kubernetes.
+  </Card>
+  <Card title="OCI image" icon="circle-nodes">
+    Package your design as an OCI artifact for storage in any OCI-compliant registry, including Artifact Hub. Use this format to publish designs to the catalog.
+  </Card>
+  <Card title="YAML" icon="file">
+    Raw YAML for embedding in other tooling or documentation.
+  </Card>
+  <Card title="JSON" icon="braces">
+    JSON representation of the design. Suitable for programmatic processing or integration with external systems.
+  </Card>
+</CardGroup>
+
+## Design review and collaboration
+
+Designer includes inline commenting so team members can leave threaded feedback on specific components or sections of a design. Mentions trigger notifications, and comments can be resolved and reopened to track review status.
+
+Real-time co-editing is available on Team Designer and higher plans — multiple users can edit the same design simultaneously and see each other's cursors. See [Collaboration](/kanvas/collaboration) for a full walkthrough.
+
+<Note>
+  Design review notifications, collaborative editing, and GitOps snapshot integration require a **Team Designer** subscription or higher. Exporting designs and using the component palette are available on the free tier.
+</Note>

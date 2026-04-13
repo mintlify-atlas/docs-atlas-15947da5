@@ -1,0 +1,126 @@
+---
+title: "Platform engineering with Layer5 and Kubernetes"
+description: "Build self-service internal developer platforms on Kubernetes using Kanvas and Meshery. Empower developers without sacrificing governance or visibility."
+---
+
+Platform engineers are responsible for building the foundations that development teams depend on — self-service toolchains, standardized pipelines, and the guardrails that keep production safe. The challenge is balancing developer autonomy with operational control: give developers too little and they slow down; give them too much and you lose visibility, consistency, and security. Layer5 provides the visual tooling and policy framework to strike that balance at scale.
+
+## The challenge
+
+Development teams need fast, repeatable access to infrastructure. Platform teams need to ensure that what gets deployed is safe, compliant, and observable. Without a shared layer between them, the result is ticket queues, bespoke scripts, and configuration drift — exactly the problems platform engineering exists to solve.
+
+<CardGroup cols={2}>
+  <Card title="Developer bottlenecks" icon="hourglass-half">
+    Developers wait days for infrastructure provisioning, slowing delivery cycles and increasing frustration.
+  </Card>
+  <Card title="Configuration drift" icon="triangle-exclamation">
+    Without a shared source of truth, environments diverge and incidents become harder to diagnose.
+  </Card>
+  <Card title="Manual policy enforcement" icon="shield-halved">
+    Security and compliance checks happen late in the cycle, creating costly rework at release time.
+  </Card>
+  <Card title="Limited visibility" icon="eye-slash">
+    Ops teams can't see what developers have deployed until something breaks in production.
+  </Card>
+</CardGroup>
+
+## How Layer5 helps
+
+Meshery and Kanvas give platform engineers the building blocks for a robust internal developer platform (IDP) — one that developers can use without needing to understand every layer of the stack.
+
+**Kanvas** provides a visual drag-and-drop designer backed by a library of thousands of versioned Kubernetes and cloud native components. Platform engineers publish approved design templates to the [Layer5 Cloud Catalog](/kanvas/overview), where developers can discover and deploy pre-vetted infrastructure patterns without writing manifests from scratch.
+
+**Meshery** acts as the management plane: connecting to multiple Kubernetes clusters, enforcing OPA-based policies at deploy time, and providing real-time topology views so platform teams always know what's running and where.
+
+<Note>
+  Kanvas designs export directly to Helm charts, Kubernetes manifests, or Docker Compose files, making them compatible with any existing CI/CD pipeline.
+</Note>
+
+## Key platform engineering capabilities
+
+<CardGroup cols={2}>
+  <Card title="Visual design templates" icon="pen-ruler" href="/kanvas/designer-mode">
+    Build reusable infrastructure blueprints with drag-and-drop precision. Publish approved patterns to the catalog for teams to self-serve.
+  </Card>
+  <Card title="Policy enforcement" icon="shield-check" href="/meshery/operator">
+    Define OPA-based policies in Meshery that validate designs before deployment. Catch misconfigurations before they reach production.
+  </Card>
+  <Card title="Multi-cluster visibility" icon="network-wired" href="/solutions/kubernetes-multi-cluster">
+    Monitor all clusters from a single Meshery control plane. Spot topology changes, resource usage, and configuration drift in real time.
+  </Card>
+  <Card title="Cloud native catalog" icon="book-open">
+    Curate a catalog of approved Kubernetes patterns, Helm charts, and application templates that developers can deploy with a single click.
+  </Card>
+  <Card title="Collaborative workflows" icon="users" href="/kanvas/collaboration">
+    Engineers and platform teams co-edit designs in real time, reducing handoff time and keeping everyone on the same page.
+  </Card>
+  <Card title="GitOps-ready exports" icon="code-branch" href="/solutions/gitops">
+    Export any design to Git-compatible formats. Treat every infrastructure pattern as code, versioned and reviewable.
+  </Card>
+</CardGroup>
+
+## Setting up an internal developer platform
+
+<Steps>
+  <Step title="Install Meshery and connect your clusters">
+    Deploy Meshery using the `mesheryctl` CLI or the Meshery Helm chart. Connect one or more Kubernetes clusters so Meshery can discover existing workloads and infrastructure.
+
+    ```bash
+    curl -L https://meshery.io/install | PLATFORM=kubernetes bash -
+    mesheryctl system start
+    ```
+
+    Once Meshery is running, add cluster contexts from the Settings page or via `kubeconfig` import.
+  </Step>
+  <Step title="Define approved infrastructure templates in Kanvas">
+    Open Kanvas Designer and build the infrastructure patterns your teams need — for example, a standard three-tier web application with ingress, deployment, and service resources. Use the component library to drag in pre-built Kubernetes objects and wire them together visually.
+
+    Save each design and publish it to the Layer5 Cloud Catalog with appropriate tags and descriptions so developers can discover it.
+  </Step>
+  <Step title="Set policy guardrails in Meshery">
+    In Meshery's policy editor, define constraints for what can be deployed. Common examples include requiring resource limits on all containers, enforcing namespace labels, and blocking privileged pod configurations.
+
+    ```yaml
+    # Example: require resource limits on all containers
+    apiVersion: constraints.gatekeeper.sh/v1beta1
+    kind: RequiredResourceLimits
+    metadata:
+      name: require-resource-limits
+    spec:
+      match:
+        kinds:
+          - apiGroups: [""]
+            kinds: ["Pod"]
+    ```
+
+    Meshery evaluates designs against these policies before allowing deployment.
+  </Step>
+  <Step title="Publish the self-service catalog">
+    Share the catalog with your development teams. Developers browse available patterns, select the one that matches their use case, customize parameters such as replica count or image tag, and deploy — all without writing raw YAML or opening a ticket.
+  </Step>
+  <Step title="Monitor and audit deployments">
+    Use Meshery's topology view to see every deployed workload across all clusters. Set up performance baselines with the Nighthawk load generator integration to catch regressions before they affect users. Review the audit trail in the Meshery dashboard to track who deployed what and when.
+  </Step>
+</Steps>
+
+## Real-world workflow
+
+A developer needs a new staging environment for a microservice. Instead of filing a ticket, they open the catalog, find the "standard microservice deployment" template, set the image tag and namespace, and click **Deploy**. Meshery validates the design against policy, provisions the resources on the appropriate cluster, and sends a Slack notification with a link to the live topology view. The platform team sees the new workload immediately in their dashboard — no surprises.
+
+<Tip>
+  Use Kanvas's version history to track every change to a design. When a deployment causes a regression, you can compare the current design to a previous snapshot and roll back in seconds.
+</Tip>
+
+## Next steps
+
+<CardGroup cols={3}>
+  <Card title="GitOps integration" icon="code-branch" href="/solutions/gitops">
+    Wire your Kanvas designs into ArgoCD or Flux for Git-driven deployments.
+  </Card>
+  <Card title="Multi-cluster management" icon="server" href="/solutions/kubernetes-multi-cluster">
+    Extend your IDP across multiple clusters with unified policy and observability.
+  </Card>
+  <Card title="Developer-defined infrastructure" icon="user-gear" href="/solutions/developer-defined-infrastructure">
+    Give developers direct access to infrastructure within safe guardrails.
+  </Card>
+</CardGroup>

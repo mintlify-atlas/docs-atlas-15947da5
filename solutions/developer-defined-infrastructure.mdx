@@ -1,0 +1,139 @@
+---
+title: "Developer-defined infrastructure with Layer5"
+description: "Empower developers to design and deploy their own infrastructure using Kanvas's visual editor, pre-approved templates, and direct Kubernetes integration."
+---
+
+The shift-left movement has moved testing and security earlier in the development cycle — and infrastructure is following. Increasingly, teams expect developers to own their service's infrastructure: the Kubernetes manifests, Helm charts, and cloud resources that run their code in production. The problem is that infrastructure tooling has not kept pace. Writing raw YAML, understanding Kubernetes resource relationships, and navigating cluster policies requires skills that application developers should not need to acquire just to ship software. Layer5 closes this gap with a visual interface, a catalog of pre-approved patterns, and guardrails that let developers move fast inside safe boundaries.
+
+## Who benefits
+
+<CardGroup cols={2}>
+  <Card title="Application developers" icon="code">
+    Design and deploy service infrastructure without learning Kubernetes internals. Pick a template, configure parameters, and deploy — all from a visual interface.
+  </Card>
+  <Card title="Platform engineers" icon="layer-group">
+    Publish approved infrastructure patterns to the catalog. Define policies that validate every deployment automatically, without reviewing every PR manually.
+  </Card>
+  <Card title="Operators and SREs" icon="server">
+    Maintain full visibility into what developers have deployed through Meshery's live topology view. Receive alerts when workloads drift from policy baselines.
+  </Card>
+  <Card title="Security engineers" icon="shield-halved">
+    Define security constraints — no privileged containers, required network policies, mandatory resource limits — that Meshery enforces at deploy time across all teams.
+  </Card>
+</CardGroup>
+
+## The self-service model
+
+Developer-defined infrastructure works when there is a clear contract between developers and the platform: developers get autonomy within a defined boundary, and the platform enforces that boundary automatically. Layer5 provides three layers to make this work:
+
+**The catalog** is where platform engineers publish approved infrastructure patterns. A developer searching for "microservice" might find a template that includes a Deployment, a Service, a HorizontalPodAutoscaler, and a PodDisruptionBudget — already configured to meet organizational standards. Developers customize the parameters they control (image, replica count, environment variables) and leave the rest unchanged.
+
+**The visual editor** makes infrastructure accessible to developers who are not Kubernetes experts. Kanvas Designer shows infrastructure as a diagram, not a wall of YAML. Developers can see how their components connect, understand the resource hierarchy, and make changes confidently because the editor validates structure as they work.
+
+**Policy enforcement** is the safety net. Meshery evaluates every deployment against a set of policies defined by platform or security teams. Deployments that violate constraints — missing resource limits, using deprecated API versions, pulling from unapproved registries — are blocked before they reach the cluster, with clear error messages explaining what needs to change.
+
+<Note>
+  Kanvas supports importing existing Kubernetes manifests, Helm charts, and Docker Compose files. Developers can start from their current configuration and refine it visually rather than starting from scratch.
+</Note>
+
+## Key capabilities
+
+<CardGroup cols={2}>
+  <Card title="Design architecture diagrams" icon="diagram-project" href="/kanvas/designer-mode">
+    Create software, application, and system architecture diagrams in minutes using Kanvas's drag-and-drop interface. No diagramming tools or raw YAML required.
+  </Card>
+  <Card title="Pre-approved template catalog" icon="book-open">
+    Browse and deploy infrastructure patterns published by platform engineers. Every template in the catalog has already been reviewed and approved for use.
+  </Card>
+  <Card title="Direct Kubernetes integration" icon="dharmachakra">
+    Designs deploy directly to connected Kubernetes clusters through Meshery. No local toolchain setup, no kubeconfig management — just design and deploy.
+  </Card>
+  <Card title="Orchestration management" icon="sitemap">
+    Manage the full lifecycle of your infrastructure — deploy, update, scale, and decommission — from the same Kanvas interface where you designed it.
+  </Card>
+  <Card title="Real-time visibility" icon="display" href="/kanvas/operator-mode">
+    After deployment, switch to Kanvas Operator mode to see your service running live. Open terminal sessions, stream logs, and monitor resource usage from the same interface.
+  </Card>
+  <Card title="Inclusive collaboration" icon="users" href="/kanvas/collaboration">
+    Share designs with teammates for review. Co-edit in real time so developers and operators work from a single shared view rather than exchanging YAML over Slack.
+  </Card>
+</CardGroup>
+
+## The developer workflow
+
+<Steps>
+  <Step title="Browse the infrastructure catalog">
+    Open the Layer5 Cloud Catalog from Kanvas or the Meshery dashboard. Search by service type, technology, or use case. Each catalog entry shows what resources are included, what parameters are configurable, and what policies it satisfies.
+
+    Select the template that matches your needs — for example, a "stateless web service" template with an Ingress, Deployment, and Service already wired together.
+  </Step>
+  <Step title="Customize in Kanvas Designer">
+    Open the selected template in Kanvas Designer. The visual editor shows all the Kubernetes resources in the template as connected components. Configure the parameters exposed by the template:
+
+    - Container image and tag
+    - Replica count
+    - Environment variables
+    - Namespace and labels
+    - Resource requests and limits (within platform-defined bounds)
+
+    The editor validates your configuration in real time and highlights any issues before you deploy.
+  </Step>
+  <Step title="Review the design">
+    Before deploying, use Kanvas's design review mode to inspect the full resource manifest. Share the design link with a teammate or tech lead for a lightweight review — they can comment directly on the design without needing cluster access.
+
+    If your team uses GitOps, export the design to a pull request at this stage. The Kanvas Snapshot GitHub Action posts a visual rendering of the design in the PR for reviewers to inspect.
+
+    To export, use **File → Export** in Kanvas Designer and choose your format (Kubernetes Manifest, Helm chart, Docker Compose, or OCI image). Commit the exported files to your GitOps repository.
+  </Step>
+  <Step title="Deploy to your cluster">
+    Click **Deploy** in Kanvas to push the design to your connected Kubernetes cluster. Meshery validates the design against all active policies before applying it. If any constraint is violated, Meshery returns a clear error with the specific policy rule and how to fix it.
+
+    ```yaml
+    # Example policy violation response
+    PolicyViolation:
+      rule: require-resource-limits
+      message: "Container 'app' in Deployment 'my-service' is missing cpu and memory limits."
+      remediation: "Add resources.limits.cpu and resources.limits.memory to the container spec."
+    ```
+
+    Once the design passes policy validation, Meshery applies it to the cluster and reports success.
+  </Step>
+  <Step title="Monitor your service in Operator mode">
+    After deployment, switch to Kanvas Operator mode to see your service running in the cluster. The live topology view shows the Pods, Service, and Ingress you deployed, along with real-time status indicators.
+
+    From this view you can:
+    - Open a terminal session to any running pod
+    - Stream and search container logs
+    - View resource utilization metrics
+    - Trigger a redeployment with an updated image tag
+  </Step>
+  <Step title="Iterate and update">
+    When you need to update the service — a new image version, a configuration change, a scaling adjustment — open the design in Kanvas Designer, make the change, and redeploy. Meshery applies a rolling update to the cluster and the topology view updates to reflect the new state.
+
+    All design changes are versioned in Kanvas, so you can compare any two versions or roll back to a previous state if an update causes problems.
+  </Step>
+</Steps>
+
+## From handoff to conversation
+
+Traditional infrastructure workflows are handoff-based: a developer writes a ticket, an ops engineer provisions the resource, and the developer waits. Developer-defined infrastructure replaces handoffs with ongoing conversations — developers and operators share a visual design, iterate together, and deploy collaboratively.
+
+Kanvas's real-time collaboration features let multiple team members edit a design simultaneously. Comments, version history, and design sharing give everyone — from the developer who wrote the code to the security engineer who defines the policies — a common reference point throughout the infrastructure lifecycle.
+
+<Tip>
+  Start small. Identify one team that frequently requests the same type of infrastructure — a web service, a background worker, a scheduled job — and build a catalog template for it. Measure how much time the self-service flow saves compared to the ticket-based approach, then scale the pattern to other teams.
+</Tip>
+
+## Next steps
+
+<CardGroup cols={3}>
+  <Card title="Platform engineering" icon="layer-group" href="/solutions/platform-engineering">
+    Build the IDP infrastructure that makes developer self-service possible.
+  </Card>
+  <Card title="GitOps integration" icon="code-branch" href="/solutions/gitops">
+    Connect developer-defined designs to a Git-driven delivery pipeline.
+  </Card>
+  <Card title="Kanvas designer" icon="pen-ruler" href="/kanvas/designer-mode">
+    Learn the full capabilities of Kanvas Designer for infrastructure design.
+  </Card>
+</CardGroup>

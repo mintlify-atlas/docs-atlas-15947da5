@@ -1,0 +1,77 @@
+---
+title: "Kanvas Operator: visualize and operate live clusters"
+description: "Kanvas Operator renders an interactive topology of your live Kubernetes clusters with log streaming, terminal access, and performance testing built in."
+---
+
+Kanvas Operator gives you a real-time visual representation of everything running in your Kubernetes clusters. Connect one or more clusters and Operator discovers your workloads, renders their topology on an interactive canvas, and exposes tools for operating them — terminal sessions, log streaming, performance tests, and direct deployment — without leaving the interface.
+
+> "All your Kubernetes and Cloud infrastructure under a common management."
+
+## Key capabilities
+
+<CardGroup cols={2}>
+  <Card title="Interactive cluster topology" icon="network-wired">
+    Operator automatically discovers all resources in connected clusters and renders them as a navigable topology. Zoom in on a namespace, inspect a pod, or pan out for a cluster-wide view.
+  </Card>
+  <Card title="Live terminal sessions" icon="terminal">
+    Open a terminal session directly into any running container without leaving Kanvas. Multiple simultaneous sessions are supported, so you can work across pods at the same time.
+  </Card>
+  <Card title="Log streaming" icon="scroll">
+    Initiate and search log streams from one or more containers simultaneously. Filter by keyword, scroll back through history, and identify issues in real time.
+  </Card>
+  <Card title="Performance testing" icon="gauge">
+    Run load generation and performance tests against your workloads from within Operator. Supports HTTP, HTTPS, TCP, and gRPC with configurable duration and concurrency settings.
+  </Card>
+  <Card title="Deploy designs from Designer" icon="rocket">
+    Apply any design created in [Designer mode](/kanvas/designer-mode) directly to a connected cluster. Operator shows the deployed resources in context alongside everything else running in the cluster.
+  </Card>
+  <Card title="Multi-cluster support" icon="server">
+    Connect multiple Kubernetes clusters to a single Operator view. Bring AWS, GCP, and on-premises clusters under common management and synchronize infrastructure changes across all of them.
+  </Card>
+</CardGroup>
+
+## Connecting your cluster and viewing topology
+
+<Steps>
+  <Step title="Install Meshery">
+    Operator requires Meshery to be running in your environment. Follow the [quickstart guide](/quickstart) to install Meshery and connect it to your cluster.
+  </Step>
+  <Step title="Open Operator mode">
+    In the Kanvas interface, select the **Operator** tab. If a cluster is already connected, Operator begins discovering resources immediately and renders the topology within a few seconds.
+  </Step>
+  <Step title="Navigate the topology">
+    The canvas displays your cluster's namespaces, deployments, services, pods, and their relationships. Click any resource to open its detail panel on the right. Use the zoom controls or scroll to navigate.
+  </Step>
+  <Step title="Import existing applications">
+    If you have existing Kubernetes manifests, Helm releases, Kustomize overlays, or Docker Compose files that are not yet visible in Operator, use **Import** to bring them into the view. Operator renders them alongside your live cluster resources.
+  </Step>
+  <Step title="Open a terminal or stream logs">
+    Click any running pod or container and select **Terminal** to open an interactive shell, or select **Logs** to begin streaming output. Both tools open as panels within the Kanvas interface.
+  </Step>
+  <Step title="Run a performance test">
+    Select a service endpoint, configure the load parameters (protocol, duration, concurrency), and click **Run test**. Results appear in the performance dashboard where you can compare them across runs.
+  </Step>
+</Steps>
+
+## Views
+
+Operator lets you save and share named views — curated perspectives on your cluster topology that focus on a specific namespace, workload group, or set of resources.
+
+<CardGroup cols={2}>
+  <Card title="Create and save views" icon="bookmark">
+    Arrange the topology canvas to show exactly what your team needs to see, then save it as a named view. Views persist across sessions.
+  </Card>
+  <Card title="Share views with your team" icon="share">
+    Share any view with other members of your organization. Shared views keep everyone looking at the same slice of the cluster.
+  </Card>
+  <Card title="Collaborative views" icon="users">
+    With Team Operator, multiple users can interact with the same view simultaneously — watching the same terminal output or monitoring the same deployment together.
+  </Card>
+  <Card title="Export views" icon="file-export">
+    Export any view to JSON for archiving, documentation, or integration with external reporting tools.
+  </Card>
+</CardGroup>
+
+<Note>
+  Multi-cluster management, web-based terminals, log streaming, shared collaborative views, and performance profiles require a **Team Operator** subscription or higher. Single-cluster discovery and basic topology visualization are available on the free tier.
+</Note>

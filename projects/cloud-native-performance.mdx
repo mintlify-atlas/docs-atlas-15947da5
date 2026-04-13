@@ -1,0 +1,56 @@
+---
+title: "Cloud Native Performance: vendor-neutral SMP standard"
+description: "The Service Mesh Performance (SMP) spec is a vendor-neutral standard for capturing Kubernetes environment details and benchmarking cloud native apps."
+---
+
+Cloud Native Performance — also known as the Service Mesh Performance (SMP) specification — is a vendor-neutral standard for defining, capturing, and comparing the performance characteristics of cloud native infrastructure. Donated to the CNCF by Layer5, Intel, Red Hat, and HashiCorp, the SMP specification provides a common language for communicating about infrastructure performance across organizations and tools.
+
+Learn more and access the specification at [smp-spec.io](https://smp-spec.io).
+
+## What SMP captures
+
+The SMP specification accounts for all the variables that influence a meaningful performance measurement:
+
+- **Environment and infrastructure details** — Hardware, cloud provider, region, node configuration, and cluster topology.
+- **Cloud native infrastructure and its configuration** — Service mesh type and version, proxy settings, and network configuration.
+- **Service (workload) details** — Application type, resource requests and limits, and traffic patterns.
+- **Statistical analysis of performance results** — Latency percentiles, throughput, error rates, and derived metrics, reported in a consistent, machine-readable format.
+
+By standardizing what is captured alongside raw results, SMP makes it possible to compare performance measurements across different environments, service meshes, and time periods in a meaningful way.
+
+## MeshMark: a universal performance index
+
+Building on SMP, MeshMark provides a universal performance index that lets you gauge your infrastructure's efficiency relative to deployments in other organizations' environments. MeshMark normalizes performance data so that you can benchmark against the broader community — not just your own historical runs.
+
+## How Meshery uses SMP
+
+Meshery is the reference implementation for the SMP specification. Every performance test run through Meshery — regardless of which load generator is used — produces SMP-compatible output. This means:
+
+- Results from [Nighthawk](/projects/nighthawk), wrk2, and fortio are all stored and reported using the same SMP schema.
+- Historical results can be compared across runs even when load generators or environments change.
+- Teams can share and compare SMP-formatted results publicly or within their organization.
+
+You can run SMP-compatible performance tests directly from the Meshery UI or using `mesheryctl`:
+
+```bash
+mesheryctl perf apply --profile my-smp-profile --url http://my-service:8080
+```
+
+## Collaboration and governance
+
+The SMP specification is a collaborative effort involving Layer5, UT Austin, Intel, Red Hat, HashiCorp, Google, and The Linux Foundation. It is maintained under the CNCF umbrella in alignment with the Cloud Native Working Group.
+
+<Note>
+  To participate in the Cloud Native Working Group or contribute to the SMP specification, visit [smp-spec.io](https://smp-spec.io).
+</Note>
+
+## Related projects
+
+<CardGroup cols={2}>
+  <Card title="Nighthawk" icon="gauge-high" href="/projects/nighthawk">
+    Layer 7 load generator that produces SMP-compatible performance results via its Meshery integration.
+  </Card>
+  <Card title="Meshery" icon="server" href="https://docs.meshery.io">
+    Reference implementation of SMP. Run, store, and compare performance tests from a single management plane.
+  </Card>
+</CardGroup>

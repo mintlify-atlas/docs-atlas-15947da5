@@ -1,0 +1,75 @@
+---
+title: "Nighthawk: HTTP/HTTPS performance testing for Envoy"
+description: "Nighthawk is an open source Layer 7 performance characterization tool written in C++, integrated with Meshery as a load generator for cloud native apps."
+---
+
+Nighthawk is a versatile HTTP load testing tool built to drill HTTP services with a constant or adaptive request rate. As a Layer 7 (HTTP/HTTPS/HTTP2) performance characterization tool, Nighthawk is Envoy's load generator and is written in C++. Layer5 offers a custom distribution of Nighthawk with intelligent adaptive load controllers that automatically identify optimal configurations for your service mesh deployment.
+
+Learn more at [getnighthawk.dev](https://getnighthawk.dev).
+
+## What Nighthawk does
+
+Nighthawk performs behavioral performance characterization of microservices and cloud native infrastructure. Key capabilities include:
+
+- **Constant and open-loop load generation** — Generate requests at a fixed rate or let Nighthawk adapt based on service response.
+- **L7 protocol support** — Runs tests over HTTP/1.1, HTTPS, and HTTP/2.
+- **Histogram statistics** — Collects 12 histogram statistics per test run, including 9 percentiles for latency analysis.
+- **Closed and open-loop modes** — Two modes let you model different real-world traffic patterns.
+- **Distributed load generation** — Nighthawk instances can coordinate with one another to provide horizontally scalable, multi-source load generation that more accurately reflects real-world traffic.
+- **SMP compatibility** — Nighthawk integrates with the [Service Mesh Performance (SMP)](/projects/cloud-native-performance) specification to produce standardized, comparable performance data.
+
+## Integration with Meshery
+
+Meshery integrates Nighthawk as one of its three built-in load generators for characterizing and managing the performance of service meshes and their workloads. Through this integration, you can:
+
+- Run performance tests against any service in your connected Kubernetes cluster directly from the Meshery UI.
+- Schedule recurring performance tests or insert them into your CI pipeline.
+- Persist results in a historical archive and run multi-stage adaptive analysis.
+- Compare performance across different service mesh configurations using SMP-compatible output.
+
+<Note>
+  Meshery also supports wrk2 and fortio as load generators. Nighthawk is recommended when you need SMP-compatible results or Envoy-specific behavioral characterization.
+</Note>
+
+## Running performance tests via Meshery
+
+You can trigger Nighthawk-based performance tests from the Meshery UI or using `mesheryctl`.
+
+<CodeGroup>
+
+```bash mesheryctl
+mesheryctl perf apply --load-generator nighthawk \
+  --url http://my-service.default.svc.cluster.local:8080 \
+  --duration 30s \
+  --qps 100
+```
+
+```bash mesheryctl (SMP profile)
+mesheryctl perf apply --profile my-smp-profile \
+  --load-generator nighthawk
+```
+
+</CodeGroup>
+
+## Distributions and package managers
+
+Layer5 provides pre-built, certified distributions of Nighthawk for the following platforms:
+
+| Platform | Package manager |
+|----------|----------------|
+| Debian / Ubuntu | `apt` |
+| CentOS | `yum` |
+| macOS | Homebrew |
+| Windows | Scoop |
+| Any | Docker |
+| Any | Meshery |
+
+<Tip>
+  The easiest way to get started with Nighthawk is through Meshery. Meshery manages the full Nighthawk lifecycle — installation, deployment, and upgrades — without requiring you to build from source.
+</Tip>
+
+## Standards-based performance management
+
+Nighthawk's roadmap includes becoming fully horizontally scalable so that multiple Nighthawk instances can coordinate to produce distributed load. This advances the state of distributed performance management in alignment with the CNCF Service Mesh Working Group's initiatives.
+
+For more on the performance standard that Nighthawk targets, see [Cloud Native Performance (SMP)](/projects/cloud-native-performance).

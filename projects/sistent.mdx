@@ -1,0 +1,62 @@
+---
+title: "Sistent: design system for cloud native applications"
+description: "Sistent is Layer5's open source design system and component library for building consistent, accessible user interfaces for cloud native applications."
+---
+
+Sistent is Layer5's open source design system and component library. It ensures clarity and consistency across all Layer5 projects by defining a unified visual language: standardized components, design tokens, color palettes, typography, and spacing. Any team building on top of Layer5's ecosystem — or building cloud native tooling of their own — can use Sistent to deliver a coherent, accessible user experience without designing from scratch.
+
+Sistent is available as the `@sistent/sistent` npm package and is developed in the open at [github.com/layer5io/sistent](https://github.com/layer5io/sistent).
+
+## What Sistent provides
+
+- **Reusable components** — A library of modular React components for common UI patterns: buttons, cards, modals, data tables, forms, navigation, and more.
+- **Design tokens** — Color, spacing, and typography values expressed as tokens so that theme changes propagate consistently across the entire interface.
+- **Theming** — Built-in light and dark mode support. Themes are configurable and can be extended to match your brand.
+- **Accessibility** — Components are built to WCAG 2.1 standards, including keyboard navigation, ARIA attributes, and sufficient color contrast.
+- **Identity guidelines** — Documented color palettes, typography scales, and spacing systems that define Layer5's visual language.
+
+## Installation
+
+<CodeGroup>
+
+```bash npm
+npm install @sistent/sistent
+```
+
+```bash yarn
+yarn add @sistent/sistent
+```
+
+</CodeGroup>
+
+## Basic usage
+
+Import components from `@sistent/sistent` and wrap your application in the Sistent theme provider:
+
+```jsx
+import { SistentThemeProvider, Button } from "@sistent/sistent";
+
+function App() {
+  return (
+    <SistentThemeProvider>
+      <Button variant="contained">Get started</Button>
+    </SistentThemeProvider>
+  );
+}
+```
+
+## Components, identity, and getting started
+
+The Sistent documentation on the Layer5 site covers three main areas:
+
+- **Getting started** — Installation, initial setup, and how to integrate Sistent into an existing project.
+- **Identity** — Color system, typography, and spacing guidelines that define Layer5's visual language.
+- **Components** — Full reference for every available component, including props, usage examples, and accessibility notes.
+
+<Tip>
+  Sistent is used across Meshery, Kanvas, and Layer5 Cloud. If you are building an integration or extension for these platforms, using Sistent ensures your UI fits naturally into the existing product experience.
+</Tip>
+
+## Source and contributions
+
+Sistent is Apache 2.0 licensed and welcomes contributions. Browse the source, open issues, or submit pull requests at [github.com/layer5io/sistent](https://github.com/layer5io/sistent).

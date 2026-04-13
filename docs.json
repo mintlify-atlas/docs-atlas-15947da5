@@ -1,122 +1,109 @@
 {
   "$schema": "https://mintlify.com/docs.json",
-  "theme": "mint",
-  "name": "Mint Starter Kit",
+  "name": "Layer5",
+  "theme": "aspen",
   "colors": {
-    "primary": "#16A34A",
-    "light": "#07C983",
-    "dark": "#15803D"
+    "primary": "#040404",
+    "light": "#06bfa2",
+    "dark": "#e1f7f5"
   },
-  "favicon": "/favicon.svg",
+  "favicon": "https://media.brand.dev/94055897-bacc-429a-b796-aa5f796da9b8.jpg",
+  "logo": {
+    "light": "https://media.brand.dev/1454870f-50d9-48cb-9dd0-ca5ce211af8d.svg",
+    "dark": "https://media.brand.dev/1454870f-50d9-48cb-9dd0-ca5ce211af8d.svg"
+  },
+  "navbar": {
+    "primary": {
+      "type": "github",
+      "href": "https://github.com/layer5io/layer5"
+    }
+  },
+  "footer": {
+    "socials": {
+      "github": "https://github.com/layer5io/layer5"
+    }
+  },
   "navigation": {
     "tabs": [
       {
-        "tab": "Guides",
+        "tab": "Overview",
         "groups": [
           {
-            "group": "Getting started",
+            "group": "Get Started",
             "pages": [
-              "index",
+              "introduction",
               "quickstart",
-              "development"
+              "core-concepts"
             ]
           },
           {
-            "group": "Customization",
+            "group": "Meshery",
             "pages": [
-              "essentials/settings",
-              "essentials/navigation"
+              "meshery/overview",
+              "meshery/getting-started",
+              "meshery/integrations",
+              "meshery/operator"
             ]
           },
           {
-            "group": "Writing content",
+            "group": "Kanvas",
             "pages": [
-              "essentials/markdown",
-              "essentials/code",
-              "essentials/images",
-              "essentials/reusable-snippets"
+              "kanvas/overview",
+              "kanvas/designer-mode",
+              "kanvas/operator-mode",
+              "kanvas/collaboration"
             ]
           },
           {
-            "group": "AI tools",
+            "group": "Solutions",
             "pages": [
-              "ai-tools/cursor",
-              "ai-tools/claude-code",
-              "ai-tools/windsurf"
+              "solutions/platform-engineering",
+              "solutions/gitops",
+              "solutions/kubernetes-multi-cluster",
+              "solutions/developer-defined-infrastructure"
             ]
           }
         ]
       },
       {
-        "tab": "API reference",
+        "tab": "Community & Resources",
         "groups": [
           {
-            "group": "API documentation",
+            "group": "Community",
             "pages": [
-              "api-reference/introduction"
+              "community/overview",
+              "community/contributing",
+              "community/meshmates",
+              "community/open-source-program"
             ]
           },
           {
-            "group": "Endpoint examples",
+            "group": "Learning",
             "pages": [
-              "api-reference/endpoint/get",
-              "api-reference/endpoint/create",
-              "api-reference/endpoint/delete",
-              "api-reference/endpoint/webhook"
+              "learn/learning-paths",
+              "learn/workshops",
+              "learn/cloud-native-patterns"
+            ]
+          },
+          {
+            "group": "Projects",
+            "pages": [
+              "projects/overview",
+              "projects/nighthawk",
+              "projects/sistent",
+              "projects/cloud-native-performance"
+            ]
+          },
+          {
+            "group": "Company",
+            "pages": [
+              "company/about",
+              "company/pricing",
+              "company/faq"
             ]
           }
         ]
       }
-    ],
-    "global": {
-      "anchors": [
-        {
-          "anchor": "Documentation",
-          "href": "https://mintlify.com/docs",
-          "icon": "book-open-cover"
-        },
-        {
-          "anchor": "Blog",
-          "href": "https://mintlify.com/blog",
-          "icon": "newspaper"
-        }
-      ]
-    }
-  },
-  "logo": {
-    "light": "/logo/light.svg",
-    "dark": "/logo/dark.svg"
-  },
-  "navbar": {
-    "links": [
-      {
-        "label": "Support",
-        "href": "mailto:hi@mintlify.com"
-      }
-    ],
-    "primary": {
-      "type": "button",
-      "label": "Dashboard",
-      "href": "https://dashboard.mintlify.com"
-    }
-  },
-  "contextual": {
-    "options": [
-     "copy",
-     "view",
-     "chatgpt",
-     "claude",
-     "perplexity",
-     "mcp",
-     "cursor",
-     "vscode"
-   ]
-  },
-  "footer": {
-    "socials": {
-      "x": "https://x.com/mintlify",
-      "github": "https://github.com/mintlify",
-      "linkedin": "https://linkedin.com/company/mintlify"
-    }
+    ]
   }
 }

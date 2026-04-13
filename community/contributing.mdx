@@ -1,0 +1,82 @@
+---
+title: "Contribute to Layer5 open source projects"
+description: "Learn how to contribute code, documentation, designs, or community support to Layer5 projects — all contributions welcome, from beginners to experts."
+---
+
+Layer5 is built by its community. Every contribution — whether it is a bug fix, a new feature, an improvement to the docs, a design asset, or a thoughtful reply in the discussion forum — moves Layer5 projects forward and is equally appreciated. You do not need to be an expert to start contributing. The community is here to help you find your footing.
+
+## Getting started as a contributor
+
+<Steps>
+  <Step title="Fill in the community member form">
+    Visit [layer5.io/newcomers](https://layer5.io/newcomer) and submit a community member form. This helps the team understand your interests and connect you with relevant projects and working groups. You also gain access to community resources.
+  </Step>
+  <Step title="Join the Layer5 Slack workspace">
+    Go to [slack.layer5.io](https://slack.layer5.io) and join the workspace. Introduce yourself in the **#newcomers** channel and ask any questions you have. The community is active and welcoming.
+  </Step>
+  <Step title="Attend a newcomers meeting or community call">
+    Check the [community calendar](https://meet.layer5.io) for upcoming newcomers meetings and weekly community calls. Attending a live session is the fastest way to meet other contributors and get oriented.
+  </Step>
+  <Step title="Find a good first issue">
+    Browse issues across Layer5's GitHub organizations. Look for the **good first issue**, **first-timers-only**, or **help wanted** labels. Comment on an issue to request it be assigned to you before you begin work.
+
+    - [layer5io/layer5 — good first issues](https://github.com/layer5io/layer5/issues?q=state%3Aopen+label%3A%22good+first+issue%22)
+    - [layer5io/layer5 — help wanted](https://github.com/layer5io/layer5/issues?q=state%3Aopen+label%3A%22help+wanted%22)
+  </Step>
+  <Step title="Submit a pull request">
+    Fork the repository, create a branch, make your changes, and open a pull request. Reference the issue you are fixing (for example, `This PR fixes #123`) so the issue closes automatically when your PR is merged. Sign off on every commit using `git commit -s`.
+  </Step>
+</Steps>
+
+<Tip>
+  Only start working on an issue after it has been assigned to you. This avoids duplicate work and confusion for maintainers and other contributors.
+</Tip>
+
+## Types of contributions
+
+<CardGroup cols={2}>
+  <Card title="Code contributions" icon="code">
+    Fix bugs, implement features, or improve performance across any Layer5 project. All repositories are on GitHub under the [layer5io](https://github.com/layer5io) organization.
+  </Card>
+  <Card title="Documentation" icon="book">
+    Improve guides, fix typos, write tutorials, or add missing reference content. The Layer5 website and docs are built with Gatsby and MDX.
+  </Card>
+  <Card title="Design assets" icon="paintbrush">
+    Create or refine icons, illustrations, diagrams, and UI components. Layer5 uses [Sistent](https://github.com/layer5io/sistent) as its design system. Use the `project/sistent` label to find design-related issues.
+  </Card>
+  <Card title="Community support" icon="users">
+    Answer questions in Slack and the discussion forum, review pull requests, and help onboard new contributors. Every helpful reply makes the community stronger.
+  </Card>
+  <Card title="Blog posts" icon="newspaper">
+    Write about cloud native topics, Layer5 projects, tutorials, or your contributor journey. Propose a topic in the [#blog-kitchen](https://layer5io.slack.com/archives/C0210TZRF88) Slack channel or open an issue.
+  </Card>
+  <Card title="Issue reporting" icon="bug">
+    Found a bug or have a feature idea? Open an issue on GitHub. Search existing issues first to avoid duplicates, and select the correct issue type (`bug`, `documentation`, or `feature`).
+  </Card>
+</CardGroup>
+
+## Commit and pull request conventions
+
+Layer5 uses the [Conventional Commits](https://www.conventionalcommits.org/) format for commit messages:
+
+```text
+feat: add new Meshery feature page
+fix: correct broken link in footer
+docs: update contributing guide with DCO instructions
+```
+
+All commits must be signed off to comply with the Developer Certificate of Origin (DCO):
+
+```bash
+git commit -s -m "your commit message"
+```
+
+Pull requests are reviewed by maintainers. Once submitted, a preview deployment is built automatically so you and reviewers can check your changes before merge.
+
+<Note>
+  Any issue with no activity after two weeks may be unassigned and reopened for others. If you need more time, comment on the issue to let maintainers know.
+</Note>
+
+## Need help?
+
+[MeshMates](/community/meshmates) are experienced Layer5 contributors who mentor newcomers. Reach out to a MeshMate in the [discussion forum](https://discuss.layer5.io/c/community/12) or on Slack to get paired with a mentor who can guide you through your first contributions.

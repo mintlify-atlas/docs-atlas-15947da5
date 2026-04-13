@@ -1,0 +1,203 @@
+---
+title: "Frequently asked questions about Layer5 and Meshery"
+description: "Answers to common questions about Layer5, Meshery, Kanvas, pricing, open source licensing, getting started, and community involvement."
+---
+
+This page answers the most common questions about Layer5, its products, its open source community, and its pricing. If you don't find what you're looking for here, visit the [community forum](https://discuss.layer5.io), ask on [Slack](https://slack.layer5.io), or [contact the team](/company/about).
+
+<AccordionGroup>
+  <Accordion title="What is Layer5?">
+    Layer5 is a cloud native software company that builds open source and commercial tools for managing Kubernetes infrastructure. The company is the creator and steward of **Meshery** and **Kanvas** — two complementary platforms that give developers, operators, and engineering teams a collaborative, visual approach to cloud native infrastructure.
+
+    Layer5's mission is to empower engineers to expect more from their infrastructure. The company champions developer-defined infrastructure: the principle that the people closest to the code should have the tools to shape how it runs.
+
+    Layer5 is headquartered in Austin, Texas, with engineering offices in Edinburgh, Scotland.
+  </Accordion>
+
+  <Accordion title="What is Meshery?">
+    [Meshery](https://meshery.io) is an open source, collaborative cloud native management platform. It acts as a management plane for Kubernetes, providing:
+
+    - Discovery and visualization of existing Kubernetes workloads and infrastructure
+    - Deployment and lifecycle management of cloud native applications
+    - Integration with 350+ cloud native technologies including Prometheus, Jaeger, Cilium, Istio, Linkerd, Argo, and more
+    - Performance testing and profiling using the Nighthawk load generator
+    - Policy-based validation of infrastructure configurations
+    - A robust CLI (`mesheryctl`) for scripted and automated workflows
+
+    Meshery is open source under the Apache 2.0 license. It is a Cloud Native Computing Foundation (CNCF) ecosystem project.
+
+    [Read the Meshery documentation](https://docs.meshery.io) or visit [/meshery/overview](/meshery/overview) for an overview.
+  </Accordion>
+
+  <Accordion title="What is Kanvas?">
+    [Kanvas](https://layer5.io/kanvas) is a visual infrastructure design and operations platform. It provides two complementary modes:
+
+    - **Designer mode:** A drag-and-drop canvas for designing cloud native infrastructure. Use thousands of versioned Kubernetes and cloud native components to build infrastructure diagrams, then export them to Helm charts, Kubernetes manifests, Docker Compose files, or OCI images.
+    - **Operator mode:** A live cluster management interface for Kubernetes operators. Visualize real-time cluster topology, stream container logs, open web-based terminal sessions directly to pods, and collaborate with team members on shared views.
+
+    Kanvas is the commercial extension of the design and operational capabilities built into Meshery. It is available as part of the Layer5 Cloud subscription.
+
+    [Read the Kanvas documentation](https://docs.kanvas.new) or visit [/kanvas/overview](/kanvas/overview) for an overview.
+  </Accordion>
+
+  <Accordion title="Is Meshery free and open source?">
+    Yes. Meshery is fully open source under the [Apache 2.0 license](https://opensource.org/licenses/Apache-2.0). You can download, use, modify, and redistribute it at no cost, with no restrictions on commercial use.
+
+    The Meshery source code is hosted at [github.com/meshery/meshery](https://github.com/meshery/meshery). Contributions from the community are actively welcomed.
+
+    Some advanced collaborative and organizational features — such as real-time co-editing in Kanvas, shared workspaces, GitOps Snapshots, and multi-cluster management — are available through Layer5 Cloud subscriptions rather than the self-hosted open source release.
+
+    See [/company/pricing](/company/pricing) for a full breakdown of what is included in each plan.
+  </Accordion>
+
+  <Accordion title="How is Kanvas different from other Kubernetes tools?">
+    Most Kubernetes management tools focus on one part of the lifecycle — either design-time (like Helm or kustomize) or runtime (like Lens or k9s). Kanvas bridges both: you design infrastructure visually in Designer mode, and then manage it live in Operator mode, all in the same platform.
+
+    Key differentiators:
+
+    - **Visual and collaborative.** Multiple team members can co-edit a design in real time, leave inline comments, and track changes — similar to how teams collaborate on documents, but for infrastructure.
+    - **Infrastructure as design.** Kanvas treats infrastructure configurations as visual artifacts that can be versioned, shared, and published to a catalog, not just text files.
+    - **Bidirectional.** You can design infrastructure in Kanvas and deploy it, or discover existing infrastructure and visualize it in Kanvas — in either direction.
+    - **GitOps-ready.** Designs export to standard formats (Helm, manifests, Docker Compose) and Kanvas integrates with GitHub to provide visual pull request previews via GitOps Snapshots.
+    - **Broad ecosystem support.** Through Meshery, Kanvas connects to 350+ cloud native tools, not just vanilla Kubernetes.
+  </Accordion>
+
+  <Accordion title="What Kubernetes distributions does Meshery support?">
+    Meshery supports all major Kubernetes distributions and managed Kubernetes services, including:
+
+    - Amazon Elastic Kubernetes Service (EKS)
+    - Google Kubernetes Engine (GKE)
+    - Azure Kubernetes Service (AKS)
+    - Red Hat OpenShift
+    - Rancher / RKE
+    - K3s and K3d
+    - Kind (Kubernetes in Docker)
+    - Minikube
+    - VMware Tanzu
+    - Any CNCF-conformant Kubernetes distribution
+
+    Meshery also integrates with cloud provider services beyond Kubernetes, including AWS and GCP managed services, through the MeshSync synchronization layer.
+
+    [View the full list of integrations](/meshery/integrations)
+  </Accordion>
+
+  <Accordion title="How do I get started for free?">
+    There are two ways to get started with Layer5 tools at no cost:
+
+    **Option 1: Self-hosted open source (Meshery)**
+
+    Install Meshery locally using the `mesheryctl` CLI:
+
+    ```bash
+    curl -L https://meshery.io/install | bash -
+    mesheryctl system start
+    ```
+
+    This gives you the full open source Meshery experience, including the Kanvas Designer canvas (single-user mode), the public cloud native catalog, and all core lifecycle management features.
+
+    **Option 2: Layer5 Cloud Free plan**
+
+    Sign up at [cloud.layer5.io](https://cloud.layer5.io) for a free Layer5 Cloud account. The Free plan includes the full Meshery and Kanvas feature set for individual users, access to 400+ cloud native patterns in the public catalog, and community support — at no cost.
+
+    [See the quickstart guide](/quickstart) for step-by-step instructions.
+  </Accordion>
+
+  <Accordion title="What is the difference between Team Designer and Team Operator?">
+    Team Designer and Team Operator are priced the same ($16/user/month), but they unlock different sets of collaborative capabilities depending on your role:
+
+    **Team Designer** is for teams that design and collaborate on infrastructure:
+    - Real-time co-editing of infrastructure designs
+    - Inline design review with comments, threads, and notifications
+    - GitOps Snapshots (visual design diffs in GitHub pull requests)
+    - Custom models (define and package your own components as OCI images)
+    - Shared Workspaces for organizing team designs
+    - Standard email support
+
+    **Team Operator** is for teams that operate and manage Kubernetes clusters:
+    - Environments, dry-runs, and deployment management
+    - Web-based terminal access to pods and containers
+    - Real-time container log streaming
+    - Multi-cluster and multi-cloud management (AWS, GCP)
+    - Collaborative infrastructure views (shared live cluster views)
+    - Performance profiles, comparative testing, and advanced load generation
+    - Standard email support
+
+    Many organizations use both plans together — designers on the Team Designer plan, operators on the Team Operator plan. Enterprise includes all features from both Team plans.
+
+    [Compare all plans in detail](/company/pricing)
+  </Accordion>
+
+  <Accordion title="How does Layer5 relate to the CNCF?">
+    Layer5 has deep, long-standing involvement in the Cloud Native Computing Foundation (CNCF) ecosystem:
+
+    - Layer5 team members chair CNCF Technical Advisory Groups (TAGs), including TAG Network
+    - Layer5 contributes to CNCF Working Groups and the CNCF Technical Oversight Committee (TOC)
+    - Meshery integrates with dozens of CNCF projects as a management plane, including Prometheus, Jaeger, Argo, Cilium, Istio, Linkerd, Flux, and more
+    - Layer5 team members are Cloud Native Ambassadors and have contributed to the CNCF curriculum as Kubernetes authors and trainers
+    - Layer5 hosts and contributes to the Cloud Native Performance (SMP) specification, a CNCF community effort to standardize performance benchmarking
+
+    All Layer5 projects adhere to the [CNCF Code of Conduct](https://github.com/cncf/foundation/blob/master/code-of-conduct.md).
+  </Accordion>
+
+  <Accordion title="Where can I get help or support?">
+    Support options depend on your plan:
+
+    - **All users:** The [Layer5 community forum](https://discuss.layer5.io) and [Slack workspace](https://slack.layer5.io) are the primary places to ask questions, report bugs, and discuss features. The community is active and welcoming.
+    - **Team Designer and Team Operator:** Standard email support from the Layer5 support team. [Contact support](https://docs.layer5.io/cloud/getting-started/support/)
+    - **Enterprise:** Premium support with a 2-hour SLA and 24/7 web and phone access.
+
+    You can also find help through:
+    - [Meshery documentation](https://docs.meshery.io)
+    - [Layer5 documentation](https://docs.layer5.io)
+    - [Kanvas documentation](https://docs.kanvas.new)
+    - Weekly [community calls](https://meet.layer5.io) — open to everyone
+
+    If you have a question that isn't answered in the documentation or community channels, you can [contact the Layer5 team](https://layer5.io/company/contact) directly.
+  </Accordion>
+
+  <Accordion title="How can I contribute to Layer5 projects?">
+    Layer5 warmly welcomes all contributors. Every form of contribution counts — code, documentation, design, testing, issue reporting, and community support are all equally valued.
+
+    To get started:
+
+    1. Read the [contributing guide](/community/contributing) to understand how contributions work across Layer5 projects.
+    2. Join [Slack](https://slack.layer5.io) and introduce yourself in **#newcomers**.
+    3. Fill in the [community member form](https://layer5.io/newcomers) to get access to community resources.
+    4. Browse open issues with the [help wanted label](https://github.com/issues?q=is%3Aopen+is%3Aissue+archived%3Afalse+(org%3Alayer5io+OR+org%3Ameshery+OR+org%3Alayer5labs+OR+org%3Aservice-mesh-performance+OR+org%3Aservice-mesh-patterns+OR+org%3Ameshery-extensions)+label%3A%22help+wanted%22) across all Layer5 GitHub organizations.
+    5. Find a [MeshMate](/community/meshmates) — an experienced contributor who can guide you through your first steps.
+
+    All contributors are expected to follow the [CNCF Code of Conduct](https://github.com/cncf/foundation/blob/master/code-of-conduct.md).
+  </Accordion>
+
+  <Accordion title="What is the Layer5 Academy?">
+    [Layer5 Academy](https://cloud.layer5.io/academy) is a learning platform built into Layer5 Cloud. It offers structured learning paths, interactive hands-on challenges, and professional certifications covering cloud native technologies and Layer5 tools.
+
+    Content spans beginner to advanced levels and is designed for both individual contributors and organizations looking to skill up their teams. The Academy is built for two audiences:
+
+    - **Instructors and creators:** A learning management system for building, managing, and extending educational content — learning paths, challenges, certifications, and courses.
+    - **Students:** An inclusive, collaborative, hands-on learning environment for working through content and earning credentials.
+
+    Academy features are available as an Enterprise add-on. Individual learners can explore available content at [cloud.layer5.io/academy](https://cloud.layer5.io/academy).
+
+    [Read the Academy documentation](https://docs.layer5.io/cloud/academy/)
+  </Accordion>
+</AccordionGroup>
+
+## Still have questions?
+
+If you didn't find what you were looking for, the community is ready to help.
+
+<CardGroup cols={2}>
+  <Card title="Ask on Slack" icon="slack" href="https://slack.layer5.io">
+    Join the Layer5 Slack workspace and ask your question in the appropriate channel. The community is active and responsive.
+  </Card>
+  <Card title="Community forum" icon="comments" href="https://discuss.layer5.io">
+    Post longer questions, feature ideas, or bug reports in the Layer5 discussion forum.
+  </Card>
+  <Card title="Contact the team" icon="envelope" href="https://layer5.io/company/contact">
+    Reach out to the Layer5 team directly for sales inquiries, partnership opportunities, or questions not covered here.
+  </Card>
+  <Card title="Browse documentation" icon="book" href="https://docs.layer5.io">
+    The full Layer5 Cloud documentation covers everything from getting started to advanced enterprise configuration.
+  </Card>
+</CardGroup>

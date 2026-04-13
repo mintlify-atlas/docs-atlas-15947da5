@@ -1,0 +1,65 @@
+---
+title: "Meshery integrations: 350+ cloud native technologies"
+description: "Meshery integrates with Kubernetes, service meshes, observability tools, CI/CD platforms, and cloud providers through a unified model-based approach."
+---
+
+Meshery ships with built-in support for 350+ cloud native technologies, from Kubernetes itself and the service meshes running on top of it, to the observability, CI/CD, and cloud provider tools your teams already use. Every integration is represented as a **Model** — a versioned, schema-driven description of a technology's components, their configuration options, and the relationships between them. This model-based approach means Meshery can reason about your entire stack holistically, not just individual tools in isolation.
+
+## Integration categories
+
+<CardGroup cols={3}>
+  <Card title="Kubernetes & container runtimes" icon="ship">
+    Meshery is Kubernetes-native. It connects to any conformant cluster — managed (EKS, GKE, AKS) or self-hosted (kubeadm, k3s, Minikube) — and works with containerd, CRI-O, and Docker as container runtimes.
+  </Card>
+  <Card title="Service meshes" icon="network-wired">
+    First-class support for **Istio**, **Linkerd**, **Consul**, **Cilium**, **Kuma**, **NGINX Service Mesh**, and more. Meshery can manage the full lifecycle of a service mesh — install, configure, test, and upgrade.
+  </Card>
+  <Card title="Observability" icon="chart-line">
+    Integrate with **Prometheus**, **Grafana**, **Jaeger**, **Zipkin**, and **OpenTelemetry**. Performance test results are automatically correlated with metrics from connected monitoring stacks.
+  </Card>
+  <Card title="Cloud providers" icon="cloud">
+    Connect to **AWS**, **Google Cloud**, and **Azure** resources. Import and manage cloud-provider-specific resources alongside your Kubernetes workloads in a single design canvas.
+  </Card>
+  <Card title="CI/CD tools" icon="code-branch">
+    Meshery integrates with **GitHub Actions**, **GitLab CI**, **Jenkins**, and **Flux** through its GitOps features. Get visual infrastructure snapshots in pull requests and trigger deployments from pipelines.
+  </Card>
+  <Card title="Databases & storage" icon="database">
+    Model and deploy stateful workloads with support for **PostgreSQL**, **MySQL**, **Redis**, **Kafka**, **MinIO**, and other storage and streaming systems that have Kubernetes operators.
+  </Card>
+</CardGroup>
+
+## How integrations work
+
+Every integration in Meshery is backed by a **Model**. A Model is a structured, versioned definition of a technology that includes:
+
+- **Components** — the individual Kubernetes custom resources or configuration objects the technology exposes (for example, `VirtualService` and `DestinationRule` for Istio).
+- **Relationships** — the context-aware edges between components that Meshery uses to validate configurations, enforce policies, and render accurate visual diagrams.
+- **Policies** — optional OPA-based rules that Meshery evaluates when you deploy or modify configurations involving that technology.
+
+When you add a new integration — by connecting a cluster, importing a Helm chart, or enabling an adapter — Meshery loads the corresponding Model and makes its components available across the visual designer, the REST and GraphQL APIs, and the CLI.
+
+<Note>
+  Models can be imported and exported as OCI images, making them portable across Meshery installations. You can also create custom models for internal tools and proprietary infrastructure using Meshery's model generator.
+</Note>
+
+## Extending integrations
+
+If Meshery does not yet support a technology you use, you have two paths:
+
+- **REST or GraphQL API** — Meshery's API surface allows any Kubernetes-native application to be connected without writing adapter code.
+- **Custom model** — Define your own Model to describe the components and relationships of your internal tool, then import it into Meshery.
+
+To request an official integration or submit a new one, visit the [Meshery Integrations catalog](https://cloud.layer5.io/catalog) or open an issue in the [Meshery GitHub repository](https://github.com/meshery/meshery).
+
+## Browse all integrations
+
+The complete, searchable catalog of Meshery integrations is available at [cloud.layer5.io/catalog](https://cloud.layer5.io/catalog). Each integration page includes the components it contributes, supported versions, and links to relevant documentation.
+
+<CardGroup cols={2}>
+  <Card title="Get started with Meshery" icon="rocket" href="/meshery/getting-started">
+    Install Meshery and connect your first cluster in minutes.
+  </Card>
+  <Card title="Meshery overview" icon="server" href="/meshery/overview">
+    Learn about Meshery's full feature set and architecture.
+  </Card>
+</CardGroup>

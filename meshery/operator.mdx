@@ -1,0 +1,75 @@
+---
+title: "Meshery Operator: Kubernetes-native lifecycle management"
+description: "Meshery Operator is a Kubernetes operator that manages MeshSync and the Meshery Broker, enabling real-time cluster discovery and event streaming."
+---
+
+Meshery Operator is a Kubernetes custom controller — a [Kubernetes Operator](https://kubernetes.io/docs/concepts/extend-kubernetes/operator/) — that runs inside each cluster connected to Meshery Server. It manages the complete lifecycle of the Meshery components that operate inside the cluster, specifically MeshSync and the Meshery Broker. Together, these two components give Meshery Server a continuously updated, real-time view of cluster state without requiring persistent polling from outside the cluster.
+
+## Controllers managed by Meshery Operator
+
+Meshery Operator supervises two sub-controllers, each responsible for a distinct concern:
+
+### MeshSync Controller
+
+MeshSync is Meshery's cluster discovery engine. Once deployed, it watches Kubernetes API server events across all resource types — Pods, Services, Deployments, CustomResourceDefinitions, and more — and streams those events to Meshery Server. MeshSync maintains a synchronized snapshot of the cluster's live state so that Meshery always has an accurate representation of what is running, where, and in what configuration.
+
+MeshSync uses a watch-based approach rather than polling, which means it reacts to changes in near real time and generates far less load on the Kubernetes API server than a periodic reconciliation loop would.
+
+### Broker Controller
+
+The Meshery Broker manages a NATS-based messaging layer inside the cluster. It receives the event stream from MeshSync and forwards it to Meshery Server over a persistent connection. This decoupled architecture means Meshery Server does not need direct network access to the Kubernetes API server for ongoing state synchronization — it receives events through the Broker instead.
+
+The Broker also handles event buffering, so state changes that occur while Meshery Server is temporarily unreachable are not lost.
+
+## Architecture overview
+
+<Steps>
+  <Step title="Connect a cluster">
+    When you connect a Kubernetes cluster to Meshery Server — using `mesheryctl system start`, `mesheryctl system config`, or the Meshery UI — Meshery Server provisions Meshery Operator into the target cluster using its current Kubernetes credentials.
+  </Step>
+  <Step title="Operator deploys MeshSync and the Broker">
+    Once running, Meshery Operator deploys MeshSync and the Meshery Broker into the cluster. It manages their full lifecycle: starting them, monitoring health, and restarting them if they fail.
+  </Step>
+  <Step title="MeshSync begins cluster discovery">
+    MeshSync registers watches against the Kubernetes API server and begins streaming resource events — creation, updates, deletions — to the Meshery Broker.
+  </Step>
+  <Step title="Broker streams events to Meshery Server">
+    The Meshery Broker forwards the event stream from MeshSync to Meshery Server over NATS. Meshery Server processes these events to keep its internal state current, powering the real-time cluster view in the Meshery UI and Kanvas.
+  </Step>
+  <Step title="Operator responds to disconnection">
+    When you disconnect the cluster from Meshery Server — via `mesheryctl system stop` or the Meshery UI — Meshery Operator deprovisions MeshSync and the Broker, cleaning up all in-cluster resources it manages.
+  </Step>
+</Steps>
+
+## Deployment and lifecycle
+
+Meshery Operator is provisioned and deprovisioned automatically as part of the cluster connection lifecycle. You do not need to install it manually.
+
+| Client | Behavior |
+|--------|----------|
+| `mesheryctl system start` | Connects to the active Kubernetes context and deploys Meshery Operator. |
+| `mesheryctl system stop` | Disconnects from the cluster and deprovisions Meshery Operator. |
+| Meshery UI | Provides granular control: you can remove Meshery Operator from a cluster without fully disconnecting Meshery Server. Use the toggle in **Settings → Meshery Operator**. |
+
+<Note>
+  This behavior is consistent regardless of whether your Meshery deployment itself is running on Docker or Kubernetes. The Operator always runs inside the target cluster being managed.
+</Note>
+
+## Why an Operator?
+
+Using a Kubernetes Operator for in-cluster component management follows the same pattern as projects like Prometheus Operator and cert-manager. The Operator pattern allows Meshery to:
+
+- **Self-heal** — if MeshSync or the Broker crash, the Operator restarts them automatically without intervention from Meshery Server.
+- **Version independently** — Meshery Operator, MeshSync, and the Broker can each be updated on their own release cadence.
+- **Stay cluster-local** — all discovery and event streaming logic runs inside the cluster, reducing the trust surface and latency compared to an out-of-cluster polling approach.
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Install Meshery" icon="rocket" href="/meshery/getting-started">
+    Get Meshery running and connect your first cluster.
+  </Card>
+  <Card title="Meshery overview" icon="server" href="/meshery/overview">
+    Learn about Meshery's full capabilities and architecture.
+  </Card>
+</CardGroup>

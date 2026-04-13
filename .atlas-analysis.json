@@ -1,0 +1,113 @@
+{
+  "projectType": "saas",
+  "projectName": "Layer5",
+  "projectDescription": "Layer5 is a cloud native infrastructure management platform offering Meshery (collaborative Kubernetes manager) and Kanvas (visual infrastructure designer) to help engineering teams design, deploy, and operate cloud native workloads.",
+  "theme": "aspen",
+  "primaryColor": "#040404",
+  "lightColor": "#06bfa2",
+  "darkColor": "#e1f7f5",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Overview",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "core-concepts"
+            ]
+          },
+          {
+            "group": "Meshery",
+            "pages": [
+              "meshery/overview",
+              "meshery/getting-started",
+              "meshery/integrations",
+              "meshery/operator"
+            ]
+          },
+          {
+            "group": "Kanvas",
+            "pages": [
+              "kanvas/overview",
+              "kanvas/designer-mode",
+              "kanvas/operator-mode",
+              "kanvas/collaboration"
+            ]
+          },
+          {
+            "group": "Solutions",
+            "pages": [
+              "solutions/platform-engineering",
+              "solutions/gitops",
+              "solutions/kubernetes-multi-cluster",
+              "solutions/developer-defined-infrastructure"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Community & Resources",
+        "groups": [
+          {
+            "group": "Community",
+            "pages": [
+              "community/overview",
+              "community/contributing",
+              "community/meshmates",
+              "community/open-source-program"
+            ]
+          },
+          {
+            "group": "Learning",
+            "pages": [
+              "learn/learning-paths",
+              "learn/workshops",
+              "learn/cloud-native-patterns"
+            ]
+          },
+          {
+            "group": "Projects",
+            "pages": [
+              "projects/overview",
+              "projects/nighthawk",
+              "projects/sistent",
+              "projects/cloud-native-performance"
+            ]
+          },
+          {
+            "group": "Company",
+            "pages": [
+              "company/about",
+              "company/pricing",
+              "company/faq"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Meshery: collaborative cloud native manager for Kubernetes clusters and workloads",
+    "Kanvas Designer: drag-and-drop visual infrastructure design with thousands of versioned components",
+    "Kanvas Operator: interactive topology view with live terminal, log streaming, and performance testing",
+    "Real-time collaboration on infrastructure designs across teams",
+    "Cloud Native Catalog: shared repository of best-practice infrastructure patterns",
+    "350+ built-in cloud native models (Kubernetes, Helm, AWS, GCP, etc.)",
+    "GitOps integration and CI/CD pipeline support",
+    "Layer5 Academy: structured learning paths and certifications",
+    "Platform engineering and developer self-service enablement",
+    "Pricing tiers: Free, Team Designer, Team Operator, Enterprise"
+  ],
+  "publicApiSurface": [
+    "Meshery REST/GraphQL API (docs.meshery.io)",
+    "Kanvas design embed (@layer5/meshery-design-embed npm package)",
+    "Meshery Operator (Kubernetes operator for MeshSync)",
+    "mesheryctl CLI (curl -L https://meshery.io/install | bash -)",
+    "Cloud Native Performance (SMP) vendor-neutral specification",
+    "Layer5 Cloud catalog API (cloud.layer5.io/catalog)",
+    "Sistent design system component library (@sistent/sistent npm package)"
+  ]
+}

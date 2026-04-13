@@ -1,0 +1,138 @@
+---
+title: "Core concepts: designs, models, and components"
+description: "Understand the building blocks of Layer5 — designs, models, components, relationships, policies, and the catalog — and how they work together."
+---
+
+Every action you take in Meshery and Kanvas works with a small set of core abstractions. Understanding these building blocks helps you work faster, communicate clearly with your team, and get the most out of the Layer5 platform.
+
+<CardGroup cols={2}>
+  <Card title="Designs" icon="pen-ruler">
+    A design is a visual, deployable representation of your infrastructure. It captures how components are configured, connected, and organized. Designs can be deployed to a cluster, exported as Helm or manifests, versioned, and shared.
+  </Card>
+  <Card title="Models" icon="cubes">
+    A model is a collection of components that represents a technology — for example, Kubernetes, AWS, Prometheus, or Istio. Layer5 ships with 350+ built-in models. You can also import or create custom models.
+  </Card>
+  <Card title="Components" icon="cube">
+    A component is an individual building block within a model: a Pod, Deployment, Service, ConfigMap, or any other resource type. Components carry a schema that defines their configurable properties.
+  </Card>
+  <Card title="Relationships" icon="arrows-split-up-and-left">
+    Relationships describe how components connect and interact — parent-child hierarchy, network adjacency, dependency chains, and more. Kanvas renders relationships as edges on the canvas.
+  </Card>
+  <Card title="Policies" icon="shield-halved">
+    Policies are rules that govern how components behave and how designs are evaluated. They power Meshery's design validation, surfacing misconfigurations before you deploy.
+  </Card>
+  <Card title="Catalog" icon="book-open">
+    The Catalog is a shared library of reusable, curated design patterns. You can clone any public pattern from [cloud.layer5.io/catalog](https://cloud.layer5.io/catalog) into your workspace, or publish your own patterns for your team.
+  </Card>
+</CardGroup>
+
+## Concepts in depth
+
+<AccordionGroup>
+  <Accordion title="Designs">
+    A **design** is the primary unit of work in Kanvas. It is a YAML-based document that declares your infrastructure: which components are present, how they are configured, and how they relate to each other.
+
+    Designs are infrastructure as code expressed visually. You can:
+
+    - Create a design from scratch in Kanvas Designer mode using drag-and-drop
+    - Import an existing design from a Kubernetes manifest, Helm chart, Docker Compose file, or Artifact Hub package
+    - Clone a pattern from the public Catalog as a starting point
+    - Export a design to any supported format for use in your CI/CD pipeline
+
+    Each design is versioned. When you publish a design to the Catalog or share it with your team, reviewers can leave inline comments, request changes, and approve or reject the design before it is deployed.
+
+    Designs are stored in your workspace and can be organized across shared workspaces for team access.
+  </Accordion>
+
+  <Accordion title="Models">
+    A **model** is a package that defines the components, relationships, and policies for a specific technology. Models give Meshery and Kanvas a structured understanding of what a technology can do and how to represent it visually.
+
+    Layer5 ships with 350+ built-in models covering:
+
+    - **Kubernetes core** — all standard API resources (Pods, Deployments, Services, ConfigMaps, and more)
+    - **Cloud providers** — AWS, GCP, and Azure services
+    - **CNCF projects** — Prometheus, Jaeger, Cilium, Istio, Linkerd, Flux, ArgoCD, and many others
+
+    You can also create **custom models** to represent internal tooling or proprietary services. Custom models are portable: export them as OCI images and import them into any Meshery instance.
+
+    See the full list of available integrations on the [Meshery integrations](/meshery/integrations) page.
+  </Accordion>
+
+  <Accordion title="Components">
+    A **component** is an individual resource type defined by a model — for example, a `Deployment` from the Kubernetes model or an `S3Bucket` from the AWS model.
+
+    Each component has:
+
+    - A **schema** that defines its configurable properties and their types
+    - A **visual representation** used on the Kanvas canvas
+    - **Relationship rules** that control how it can connect to other components
+
+    When you drag a component onto the Kanvas canvas, you see a form-driven configuration panel on the right side. The panel is generated from the component's schema, so every field is validated before you deploy.
+
+    Components are versioned alongside their parent model, so upgrading a model (for example, from Kubernetes 1.29 to 1.30) updates the schemas of all its components simultaneously.
+  </Accordion>
+
+  <Accordion title="Relationships">
+    **Relationships** are directed or bidirectional connections between components. They carry semantic meaning that Meshery and Kanvas use for visualization, validation, and deployment ordering.
+
+    Common relationship types include:
+
+    | Type | Example |
+    |------|---------|
+    | Hierarchical (parent-child) | A Namespace contains a Deployment |
+    | Network | A Service selects a set of Pods via label selector |
+    | Dependency | A Deployment depends on a ConfigMap |
+    | Binding | A RoleBinding binds a Role to a ServiceAccount |
+
+    When you draw an edge between two components in Kanvas, the designer evaluates which relationship types are valid for that pair and offers you the appropriate options.
+
+    Relationships are also used by Meshery's policy engine to detect structural problems in your designs — for example, a Service whose label selector does not match any Deployment.
+  </Accordion>
+
+  <Accordion title="Policies">
+    **Policies** are rules evaluated against your designs to check for correctness, completeness, and best-practice adherence. They are the foundation of Meshery's design validation feature.
+
+    When you click **Validate** in Kanvas, Meshery evaluates your design against the applicable policies and reports any violations. Examples include:
+
+    - A container image tag is set to `latest` (discouraged in production)
+    - A Deployment has no resource requests or limits defined
+    - A Service has no matching Pods due to a selector mismatch
+
+    Policies are defined in [OPA Rego](https://www.openpolicyagent.org/docs/latest/policy-language/) and are bundled with each model. You can extend or override policies to match your organization's standards.
+  </Accordion>
+
+  <Accordion title="Catalog">
+    The **Catalog** is a curated, searchable library of reusable design patterns hosted at [cloud.layer5.io/catalog](https://cloud.layer5.io/catalog).
+
+    Catalog patterns are complete, deployable designs built around common infrastructure scenarios — a multi-tier application, a service mesh configuration, a monitoring stack, and more. Each pattern can be cloned into your workspace and customized.
+
+    There are two catalog scopes:
+
+    - **Public catalog** — over 400 patterns available to all Layer5 users, contributed by the Layer5 community
+    - **Organization catalog** — a private catalog visible only to members of your organization, where you can publish and share internal patterns (Enterprise tier)
+
+    Publishing a design to the Catalog goes through a review process: you submit the design, your organization's admins approve or request changes, and the approved design becomes available to your intended audience.
+  </Accordion>
+</AccordionGroup>
+
+## How the concepts fit together
+
+A typical workflow ties all of these concepts together:
+
+1. You open **Kanvas** and create a new **design**.
+2. You drag **components** from a **model** (such as the Kubernetes model) onto the canvas.
+3. You draw **relationships** between components to express network and dependency structure.
+4. You click **Validate** — Meshery evaluates your design against **policies** and reports any issues.
+5. You deploy the design to your connected cluster, or export it to your GitOps repository.
+6. You publish the design to your team's **Catalog** so others can reuse it.
+
+## Learn more
+
+<CardGroup cols={2}>
+  <Card title="Kanvas designer mode" icon="pen-ruler" href="/kanvas/designer-mode">
+    Explore the full designer interface — palettes, canvas tools, annotations, and collaboration features.
+  </Card>
+  <Card title="Meshery integrations" icon="plug" href="/meshery/integrations">
+    Browse the 350+ models available in Meshery, including Kubernetes, AWS, GCP, and CNCF projects.
+  </Card>
+</CardGroup>

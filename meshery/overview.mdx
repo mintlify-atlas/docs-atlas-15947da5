@@ -1,0 +1,74 @@
+---
+title: "Meshery: collaborative Kubernetes management platform"
+description: "Meshery is the open source, collaborative Kubernetes manager that enables teams to design, deploy, and operate cloud native infrastructure confidently."
+---
+
+Meshery is an open source, cloud native management platform built for platform engineers, DevOps teams, and developers who need to design, deploy, and operate Kubernetes infrastructure at scale. It brings together visual design, multi-cluster management, performance testing, and 350+ integrations into a single collaborative interface — so every member of your team, from developer to operator, works from the same shared context.
+
+> "Meshery is the perfect tool for ensuring that your applications are optimally configured and performing well; it also gives you a fantastic visual insight into what can be a large amount of textual configuration."
+>
+> **Nic Jackson** — Principal Developer Advocate at HashiCorp
+
+## Key capabilities
+
+<CardGroup cols={2}>
+  <Card title="Multi-cluster management" icon="network-wired" href="/meshery/getting-started">
+    Manage multiple Kubernetes clusters across any infrastructure from a single console. Perform dry-run deployments and validate configurations before applying changes.
+  </Card>
+  <Card title="Infrastructure as Design" icon="pen-ruler" href="https://docs.meshery.io/concepts/logical/workspaces">
+    Design cloud native infrastructure visually with Kanvas — Meshery's drag-and-drop designer — or work directly in code. Both paths produce the same deployable output.
+  </Card>
+  <Card title="Performance testing with Nighthawk" icon="gauge-high" href="https://playground.meshery.io/performance">
+    Run load tests using Fortio, Wrk2, or Nighthawk. Create reusable performance profiles, track historical baselines, and collect metrics from Prometheus and Grafana.
+  </Card>
+  <Card title="350+ integrations" icon="plug" href="/meshery/integrations">
+    Connect Meshery to Kubernetes, Istio, Linkerd, Consul, Prometheus, Grafana, Jaeger, AWS, GCP, Azure, and hundreds more cloud native technologies through a unified model-based approach.
+  </Card>
+  <Card title="Collaborative workspaces" icon="users" href="https://docs.meshery.io/concepts/logical/workspaces">
+    Organize infrastructure projects in shared workspaces — your team's shared hub for cloud native designs, environments, and credentials.
+  </Card>
+  <Card title="GitOps integration" icon="code-branch" href="https://docs.meshery.io/guides/configuration-management/">
+    Get infrastructure snapshots embedded in GitHub pull requests. Preview deployment changes visually before merging, and manage resources as versioned Environments.
+  </Card>
+</CardGroup>
+
+## How Meshery works
+
+Meshery acts as the cloud native management plane, sitting above your Kubernetes clusters and providing a unified control surface. When you connect a cluster, Meshery deploys [Meshery Operator](/meshery/operator) inside it. The Operator manages two sub-components:
+
+- **MeshSync** — continuously discovers and watches cluster resources, keeping Meshery's internal state in sync with the live cluster.
+- **Meshery Broker** — streams real-time events from the cluster to the Meshery Server over NATS messaging.
+
+This architecture means Meshery always has an accurate, up-to-date view of every connected cluster, without requiring persistent in-cluster agents beyond the Operator itself.
+
+## What you can build with Meshery
+
+### Internal developer platforms
+
+Meshery's extensive extension points — REST and GraphQL APIs, gRPC adapters, hot-loadable React components, and Golang plugins — make it a strong foundation for building self-service internal developer platforms on top of Kubernetes.
+
+### Cloud native catalog
+
+Access 400+ curated design patterns and templates in the Meshery Catalog. Import patterns, customize them for your environment, and export in Kubernetes manifest, Helm Chart, or Docker Compose format.
+
+### Policy-driven deployments
+
+Meshery integrates with Open Policy Agent (OPA) for context-aware policy enforcement. Define how components relate to one another using semantic and non-semantic relationships, and enforce configuration best practices without writing Rego directly.
+
+> "The Meshery Extension transforms Docker Desktop into a powerful load generation utility, conveniently enabling me to deploy and configure any cloud native infrastructure with a click of the button and invoke and control load-based performance tests from my desktop."
+>
+> **Maximiliano Churichi** — Software Engineer at HPE
+
+## Next steps
+
+<CardGroup cols={3}>
+  <Card title="Install Meshery" icon="rocket" href="/meshery/getting-started">
+    Get Meshery running with mesheryctl, Docker, or Helm in minutes.
+  </Card>
+  <Card title="Explore integrations" icon="plug" href="/meshery/integrations">
+    Browse the 350+ technologies Meshery connects to out of the box.
+  </Card>
+  <Card title="Meshery Operator" icon="gear" href="/meshery/operator">
+    Learn how the Operator manages cluster discovery and event streaming.
+  </Card>
+</CardGroup>

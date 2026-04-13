@@ -1,0 +1,95 @@
+---
+title: "Real-time collaboration on infrastructure designs"
+description: "Kanvas enables teams to co-edit infrastructure designs in real time, share designs across the organization, and maintain a single source of truth."
+---
+
+Kanvas is built for teams. Designer and Operator live side-by-side so that all design work — from the first whiteboard sketch through to a running production deployment — happens in one shared environment. Multiple engineers can edit the same design at the same time, leave inline comments, and release new versions without handing off files or reconciling divergent copies.
+
+> "Kanvas connects everyone in the DevOps process so teams can deliver better products, faster."
+
+## How collaboration works in Kanvas
+
+<CardGroup cols={2}>
+  <Card title="Real-time co-editing" icon="users-gear">
+    Multiple team members can edit the same design simultaneously. Each collaborator's cursor is visible on the canvas, and changes appear instantly for everyone in the session — whether they are in the office or working remotely.
+  </Card>
+  <Card title="Inline comments and reviews" icon="comments">
+    Leave threaded comments directly on specific components or regions of a design. Mention teammates to trigger notifications. Resolve and reopen comment threads to track the review lifecycle without leaving Kanvas.
+  </Card>
+  <Card title="Public and private designs" icon="lock">
+    Control who can see and edit each design. Make a design public to share it with the broader organization or community, or keep it private and invite specific Layer5 Cloud users to collaborate.
+  </Card>
+  <Card title="Version history" icon="clock-rotate-left">
+    Every save creates a new version of your design. Browse the version history, compare changes between versions, and restore a previous version when you need to roll back.
+  </Card>
+  <Card title="Design sharing" icon="share-nodes">
+    Share any design with a link. Recipients can view, clone, or — if you grant access — edit the design. Clone any shared design to start your own iteration without affecting the original.
+  </Card>
+  <Card title="Shared workspaces" icon="folder-open">
+    Organize designs, views, and environments into shared workspaces accessible to an entire team. Assign team members with customizable permissions: view, comment, or edit.
+  </Card>
+</CardGroup>
+
+## Designer and Operator together
+
+Collaboration in Kanvas spans both modes. A design created in [Designer mode](/kanvas/designer-mode) can be deployed and then monitored in [Operator mode](/kanvas/operator-mode) by the same team — or a different one — without any export-import ceremony.
+
+<CardGroup cols={2}>
+  <Card title="Ideation to operation" icon="arrow-right-arrow-left">
+    Developer and operator workflows share the same platform. A design built in Designer can be deployed in Operator, and the live topology in Operator reflects the original design intent.
+  </Card>
+  <Card title="Collaborative infrastructure views" icon="display">
+    Team Operator users can share live cluster views. Multiple people can watch the same terminal session, monitor the same deployment, and troubleshoot together in real time.
+  </Card>
+  <Card title="Common language across roles" icon="language">
+    Kanvas gives developers, operators, architects, and security engineers a shared visual language. Fewer handoffs, less finger-pointing, and a clearer audit trail of infrastructure decisions.
+  </Card>
+  <Card title="End-to-end lifecycle" icon="infinity">
+    Track a workload from the original design sketch through code review, GitOps snapshot, deployment, and ongoing operations — all within a single platform.
+  </Card>
+</CardGroup>
+
+## GitOps collaboration
+
+Kanvas integrates with GitHub to bring visual infrastructure review directly into your pull request workflow.
+
+<Steps>
+  <Step title="Connect your GitHub repository">
+    Link a GitHub repository to your Kanvas workspace. Kanvas watches for pull requests that modify infrastructure-as-code files.
+  </Step>
+  <Step title="Receive visual snapshots in pull requests">
+    When a pull request is opened or updated, Kanvas posts a visual snapshot of the affected design as a PR comment. Reviewers see exactly what the infrastructure will look like before they merge.
+  </Step>
+  <Step title="Collaborate in the PR">
+    Reviewers can open the design in Kanvas directly from the snapshot link, leave comments, and request changes — all while the PR is in flight.
+  </Step>
+  <Step title="Merge and deploy">
+    Once the PR is merged, Kanvas can trigger the deployment automatically through ArgoEvents, a Flux sync, or a webhook — completing the GitOps loop.
+  </Step>
+</Steps>
+
+<Note>
+  Real-time co-editing, inline comments, public and private designs, and GitOps snapshots are available on the **Team Designer** plan. Collaborative infrastructure views and shared Operator views require **Team Operator**. Shared workspaces are available on both Team plans. Dedicated WebRTC infrastructure for large distributed teams is an Enterprise add-on.
+</Note>
+
+## Subscription tiers for collaboration
+
+The table below summarizes which collaboration features are available at each tier.
+
+| Feature | Free | Team Designer | Team Operator | Enterprise |
+|---|---|---|---|---|
+| Drag-and-drop designer | Yes | Yes | Yes | Yes |
+| Share designs (view only) | Yes | Yes | — | Yes |
+| Real-time co-editing | — | Yes | — | Yes |
+| Inline comments and reviews | — | Yes | — | Yes |
+| Public and private designs | — | Yes | — | Yes |
+| GitOps snapshots | — | Yes | — | Yes |
+| Shared workspaces | — | Yes | Yes | Yes |
+| Collaborative infrastructure views | — | — | Yes | Yes |
+| Public and private Operator views | — | — | Yes | Yes |
+| Dedicated WebRTC (CRDT-based) | — | — | — | Yes |
+| Organization private catalog | — | — | — | Yes |
+
+<Tip>
+  Start collaborating on a free account by sharing designs with a public link. Upgrade to Team Designer to unlock real-time co-editing and inline review workflows.
+</Tip>

@@ -1,0 +1,164 @@
+---
+title: "Multi-cluster Kubernetes management with Meshery"
+description: "Manage, visualize, and operate workloads across multiple Kubernetes clusters from a single Meshery control plane with unified policy and observability."
+---
+
+As organizations scale their Kubernetes adoption, single-cluster deployments give way to multi-cluster architectures — separate clusters for staging and production, regional deployments for latency or data sovereignty, or isolated environments for different business units. Managing this sprawl with individual `kubectl` contexts and per-cluster dashboards does not scale. Meshery provides a single control plane that connects to all of your clusters simultaneously, giving you unified topology visualization, cross-cluster deployment capabilities, and consistent policy enforcement — from one interface.
+
+## The multi-cluster challenge
+
+Operating multiple Kubernetes clusters compounds every infrastructure problem. Context switching between clusters increases the risk of applying changes to the wrong environment. Policies and configurations that drift between clusters create inconsistent behavior that is hard to debug. Topology visibility disappears at cluster boundaries, making it difficult to understand how services relate across environments.
+
+<CardGroup cols={2}>
+  <Card title="Context confusion" icon="shuffle">
+    Engineers accidentally deploy to the wrong cluster when switching between many `kubectl` contexts, leading to unplanned outages.
+  </Card>
+  <Card title="Policy drift" icon="triangle-exclamation">
+    Security and resource policies applied manually to each cluster diverge over time, creating compliance gaps.
+  </Card>
+  <Card title="Fragmented visibility" icon="eye-slash">
+    Each cluster has its own dashboard. No single view shows how workloads relate across cluster boundaries.
+  </Card>
+  <Card title="Operational overhead" icon="clock">
+    Repeated per-cluster maintenance tasks — upgrades, certificate rotation, add-on configuration — multiply with every new cluster added.
+  </Card>
+</CardGroup>
+
+## How Meshery solves multi-cluster management
+
+Meshery connects to multiple Kubernetes clusters simultaneously through its context system. Each cluster is registered once; after that, you can target any cluster from the same Meshery interface without switching tools or contexts.
+
+**MeshSync** runs as a lightweight operator in each connected cluster. It performs tiered discovery of all Kubernetes resources — workloads, services, persistent volumes, custom resources — and maintains an in-memory snapshot that Meshery uses to render live topology views. Changes to any cluster surface automatically in the Meshery dashboard.
+
+**Meshery Operator** extends this with event-driven reconciliation, so Meshery stays current even in dynamic environments with frequent scaling events, pod restarts, and rolling updates.
+
+<Note>
+  Meshery supports any CNCF-conformant Kubernetes distribution. Connect clusters running on Amazon EKS, Google GKE, Azure AKS, Rancher, OpenShift, or bare-metal kubeadm installations from the same Meshery instance.
+</Note>
+
+## Key multi-cluster capabilities
+
+<CardGroup cols={2}>
+  <Card title="Unified topology view" icon="network-wired" href="/kanvas/operator-mode">
+    See all connected clusters and their workloads in a single Kanvas Operator view. Drill into any namespace, service, or pod across cluster boundaries.
+  </Card>
+  <Card title="Context switcher" icon="arrow-right-arrow-left">
+    Switch the active cluster context from a single dropdown in the Meshery UI. Apply deployments, run queries, and execute operations against any registered cluster without leaving the interface.
+  </Card>
+  <Card title="Cross-cluster deployments" icon="rocket">
+    Deploy a Kanvas design to one cluster or many simultaneously. Target clusters by name, label, or environment tag from a single deploy action.
+  </Card>
+  <Card title="Consistent policy enforcement" icon="shield-check" href="/meshery/operator">
+    Define policies once in Meshery and apply them across all connected clusters. Ensure resource limits, namespace labels, and security constraints are uniform everywhere.
+  </Card>
+  <Card title="MeshSync discovery" icon="magnifying-glass">
+    MeshSync continuously discovers greenfield and brownfield workloads — including existing Deployments, StatefulSets, DaemonSets, and custom resources — without requiring changes to your applications.
+  </Card>
+  <Card title="Docker Desktop integration" icon="docker" href="/meshery/integrations">
+    Connect Meshery to your clusters directly from Docker Desktop using the Meshery Docker Extension, ideal for local multi-cluster development workflows.
+  </Card>
+</CardGroup>
+
+## Connecting multiple clusters to Meshery
+
+<Steps>
+  <Step title="Install Meshery">
+    Deploy Meshery into your primary management cluster or run it locally. Use `mesheryctl` for a quick start:
+
+    ```bash
+    curl -L https://meshery.io/install | PLATFORM=kubernetes bash -
+    mesheryctl system start
+    ```
+
+    Meshery starts with its own management namespace and exposes the dashboard on port 9081 by default.
+  </Step>
+  <Step title="Add your first cluster context">
+    Connect your first cluster by importing its kubeconfig. In the Meshery UI, go to **Settings > Environments** and click **Add Kubernetes Cluster**. Select the kubeconfig file or paste the cluster endpoint and credentials directly.
+
+    Alternatively, use `mesheryctl`:
+
+    ```bash
+    mesheryctl system config --context my-production-cluster
+    ```
+
+    MeshSync deploys automatically to the connected cluster and begins discovering resources.
+  </Step>
+  <Step title="Register additional clusters">
+    Repeat the cluster registration for each additional cluster — staging, regional, or tenant clusters. Each registration installs MeshSync in that cluster and registers it with the central Meshery instance.
+
+    ```bash
+    # Add a second cluster
+    mesheryctl system config --context my-staging-cluster
+
+    # Add a third cluster
+    mesheryctl system config --context us-west-cluster
+    ```
+
+    All registered clusters appear in the Meshery dashboard under their context names.
+  </Step>
+  <Step title="Explore topology across clusters">
+    Open **Kanvas Operator mode** to see a live topology view of all connected clusters. Use the cluster selector to filter the view to a single cluster, or view all clusters together to understand cross-cluster service relationships.
+
+    From the topology view you can open a terminal session to any pod, stream logs from any container, and see real-time resource utilization — all without switching tools.
+  </Step>
+  <Step title="Apply unified policies">
+    In Meshery's policy editor, define constraints that apply to all clusters. Policies are evaluated at deploy time so any Kanvas design or manifest deployed through Meshery is validated against your rules before it reaches the cluster.
+
+    ```yaml
+    # Require all Deployments to have resource limits
+    apiVersion: constraints.gatekeeper.sh/v1beta1
+    kind: RequiredResourceLimits
+    metadata:
+      name: require-resource-limits
+    spec:
+      match:
+        kinds:
+          - apiGroups: ["apps"]
+            kinds: ["Deployment"]
+      parameters:
+        limits:
+          - cpu
+          - memory
+    ```
+  </Step>
+  <Step title="Deploy workloads across clusters">
+    Use Kanvas Designer to compose a deployment design, then target one or more clusters at deploy time. Meshery applies the design to each selected cluster in parallel, validates policy on each, and reports success or failure per cluster.
+
+    For GitOps-based deployments, export the design to manifests and let ArgoCD or Flux apply them to each cluster from a Git repository. Meshery's live view updates automatically as each cluster reconciles.
+  </Step>
+</Steps>
+
+## Multi-cluster use cases
+
+<CardGroup cols={2}>
+  <Card title="Blue-green across clusters" icon="arrows-left-right">
+    Run production traffic on one cluster while deploying the next release to a second. Use Meshery's topology view to validate the new cluster before switching traffic.
+  </Card>
+  <Card title="Regional failover" icon="globe">
+    Deploy the same workload to clusters in multiple regions. Monitor all regional clusters from Meshery and initiate failover deployments when a region becomes unavailable.
+  </Card>
+  <Card title="Tenant isolation" icon="building">
+    Give each business unit or customer their own cluster. Manage all tenant clusters from a single Meshery instance with per-cluster policy and resource quotas.
+  </Card>
+  <Card title="Dev, staging, and production parity" icon="layer-group">
+    Register dev, staging, and production clusters together. Compare topology views between environments to catch configuration drift before it reaches production.
+  </Card>
+</CardGroup>
+
+<Tip>
+  Use Meshery's environment labels to group clusters logically — for example, tagging clusters by region or tier. You can then target deployments at a group of clusters using environment selectors rather than specifying each cluster individually.
+</Tip>
+
+## Next steps
+
+<CardGroup cols={3}>
+  <Card title="Platform engineering" icon="layer-group" href="/solutions/platform-engineering">
+    Build internal developer platforms that span all your clusters.
+  </Card>
+  <Card title="GitOps integration" icon="code-branch" href="/solutions/gitops">
+    Manage multi-cluster deployments using Git as the source of truth.
+  </Card>
+  <Card title="Meshery operator" icon="gear" href="/meshery/operator">
+    Learn how Meshery Operator and MeshSync power multi-cluster discovery.
+  </Card>
+</CardGroup>

@@ -1,0 +1,156 @@
+---
+title: "GitOps-driven infrastructure management with Kanvas"
+description: "Integrate Kanvas designs into your GitOps pipeline. Export as Helm charts or Kubernetes manifests and manage infrastructure with Git as source of truth."
+---
+
+GitOps treats Git as the single source of truth for both application and infrastructure state. Every change goes through a pull request, every deployment is traceable, and every rollback is a `git revert`. The challenge is that raw YAML and Helm charts are hard to reason about — especially across large, interconnected Kubernetes workloads. Kanvas bridges visual design and GitOps by letting you compose infrastructure visually and export it to Git-compatible formats, while Meshery's GitHub Actions integration brings infrastructure visibility directly into your pull request workflow.
+
+## What is GitOps?
+
+GitOps applies the principles of software development — version control, code review, and automated delivery — to infrastructure management.
+
+- **Git as the source of truth**: All desired state is declared in a Git repository.
+- **Automated reconciliation**: Tools like ArgoCD and Flux continuously sync cluster state to what is defined in Git.
+- **Auditable changes**: Every infrastructure change is a commit, with a full history of who changed what and why.
+
+The result is consistent, auditable, and reversible infrastructure — but only when the tooling supports it end to end.
+
+## How Kanvas fits into your GitOps pipeline
+
+Kanvas provides the design layer. You compose infrastructure visually, then export it to the formats your GitOps toolchain already understands: Helm charts, Kubernetes manifests, or Docker Compose files. From there, your existing ArgoCD or Flux setup takes over.
+
+Meshery's **Kanvas Snapshot GitHub Action** adds infrastructure visibility to pull requests. When a PR changes a Kubernetes manifest or Helm chart, the action renders a visual snapshot of the affected workload and posts it as a comment — so reviewers can see what will change before they merge.
+
+<CardGroup cols={2}>
+  <Card title="Design visually, deploy via Git" icon="pen-ruler" href="/kanvas/designer-mode">
+    Compose infrastructure in Kanvas Designer, export to Helm or manifests, and commit to your GitOps repository.
+  </Card>
+  <Card title="PR-level infrastructure previews" icon="code-pull-request">
+    The Kanvas Snapshot GitHub Action posts a visual diff of your Kubernetes workloads on every pull request.
+  </Card>
+  <Card title="ArgoCD and Flux compatible" icon="rotate">
+    Kanvas exports work with any GitOps controller. Point your existing ArgoCD application or Flux Kustomization at the exported manifests.
+  </Card>
+  <Card title="Performance gates in CI" icon="gauge-high" href="/projects/cloud-native-performance">
+    Run Nighthawk-powered performance tests as part of your pipeline and block merges that introduce latency regressions.
+  </Card>
+</CardGroup>
+
+## GitOps workflow with Kanvas
+
+<Steps>
+  <Step title="Design infrastructure in Kanvas">
+    Open Kanvas Designer and compose the workload you want to deploy. Use the component library to add Kubernetes objects — Deployments, Services, Ingresses, ConfigMaps — and wire them together visually. You can also import an existing Helm chart or manifest to start from a known baseline.
+  </Step>
+  <Step title="Export the design to your GitOps repository">
+    When the design is ready, export it from Kanvas as a Helm chart or Kubernetes manifests. Commit the output to your GitOps repository in the appropriate directory.
+
+    ```bash
+    # Example repository layout
+    gitops-repo/
+    ├── apps/
+    │   └── my-service/
+    │       ├── Chart.yaml
+    │       ├── values.yaml
+    │       └── templates/
+    │           ├── deployment.yaml
+    │           ├── service.yaml
+    │           └── ingress.yaml
+    └── clusters/
+        └── production/
+            └── my-service-app.yaml
+    ```
+  </Step>
+  <Step title="Install the Kanvas Snapshot GitHub Action">
+    Add the Kanvas Snapshot Action to your repository's CI workflow. The action connects to Meshery and renders a visual snapshot of any Kubernetes manifest or Helm chart that changes in a pull request.
+
+    ```yaml
+    # .github/workflows/kanvas-snapshot.yaml
+    name: Kanvas Snapshot
+
+    on:
+      pull_request:
+
+    jobs:
+      snapshot:
+        runs-on: ubuntu-latest
+        steps:
+          - uses: actions/checkout@v4
+          - name: Generate Kanvas Snapshot
+            uses: layer5io/kanvas-snapshot-action@v1
+            with:
+              meshery-token: ${{ secrets.MESHERY_TOKEN }}
+              github-token: ${{ secrets.GITHUB_TOKEN }}
+    ```
+
+    Once installed, the action posts a visual rendering of affected workloads as a PR comment on every change.
+  </Step>
+  <Step title="Review the infrastructure diff in the pull request">
+    When a developer opens a PR that modifies Kubernetes resources, the Kanvas Snapshot Action posts a comment with a visual snapshot showing the before and after state. Reviewers can see topology changes, new services, and configuration differences at a glance — without reading raw YAML.
+  </Step>
+  <Step title="Merge and let your GitOps controller reconcile">
+    After review and approval, merge the PR. ArgoCD or Flux detects the change in the Git repository and reconciles the cluster to the new desired state. Meshery's live topology view updates automatically to reflect the deployment.
+
+    ```yaml
+    # Example ArgoCD Application pointing at exported Kanvas manifests
+    apiVersion: argoproj.io/v1alpha1
+    kind: Application
+    metadata:
+      name: my-service
+      namespace: argocd
+    spec:
+      source:
+        repoURL: https://github.com/my-org/gitops-repo
+        path: apps/my-service
+        targetRevision: HEAD
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: production
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+    ```
+  </Step>
+  <Step title="Run performance analysis in the pipeline">
+    Add the Meshery Performance GitHub Action to validate that new deployments do not introduce latency regressions. Define a performance profile with target latency and throughput thresholds. The action runs a load test after each deployment and fails the pipeline if results fall outside the defined bounds.
+
+    ```yaml
+    - name: Performance test
+      uses: layer5io/meshery-smp-action@v1
+      with:
+        provider-token: ${{ secrets.MESHERY_TOKEN }}
+        profile-name: my-service-profile
+        endpoint-url: https://my-service.staging.example.com
+        load-generator: nighthawk
+    ```
+  </Step>
+</Steps>
+
+## Performance analysis integration
+
+Meshery is the canonical implementation of the Cloud Native Performance (CNP) specification. It supports multiple load generators — including Nighthawk, wrk2, and fortio — and produces statistical analysis with latency quartiles, throughput distribution, and percentile breakdowns.
+
+By integrating performance tests into your GitOps pipeline, you create a complete delivery loop: design visually, review with snapshots, deploy via Git, and validate with automated performance gates.
+
+<Tip>
+  Store performance baseline results as artifacts in your CI system. Compare each deployment's results against the baseline to catch regressions before they reach production.
+</Tip>
+
+<Note>
+  The Kanvas Snapshot GitHub Action is available in the GitHub Marketplace. You can install it directly from the [Layer5 Cloud](https://cloud.layer5.io/connect/github/new) without modifying your repository structure.
+</Note>
+
+## Next steps
+
+<CardGroup cols={3}>
+  <Card title="Platform engineering" icon="layer-group" href="/solutions/platform-engineering">
+    Build self-service IDP workflows that integrate with your GitOps pipeline.
+  </Card>
+  <Card title="Multi-cluster management" icon="server" href="/solutions/kubernetes-multi-cluster">
+    Extend GitOps patterns across multiple clusters with unified Meshery oversight.
+  </Card>
+  <Card title="Kanvas designer" icon="pen-ruler" href="/kanvas/designer-mode">
+    Learn how to build and export infrastructure designs from Kanvas.
+  </Card>
+</CardGroup>

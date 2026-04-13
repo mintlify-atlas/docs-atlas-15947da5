@@ -1,0 +1,56 @@
+---
+title: "Cloud native patterns for Kubernetes and service meshes"
+description: "Cloud native patterns are reusable, best-practice infrastructure templates for Kubernetes deployments, service mesh configurations, and cloud operations."
+---
+
+Cloud native patterns are reusable infrastructure templates that encode best practices from the community into ready-to-apply designs. Each pattern represents a proven approach to a common Kubernetes or service mesh challenge — from traffic management and observability to security and multi-cluster networking. You can import a pattern directly into Kanvas, customize it for your environment, and deploy it to your cluster without starting from scratch.
+
+The Layer5 Catalog hosts the community's collection of cloud native patterns at [cloud.layer5.io/catalog](https://cloud.layer5.io/catalog).
+
+## What patterns provide
+
+A cloud native pattern captures everything needed to reproduce a working infrastructure configuration:
+
+- **Reusable templates** — Each pattern is a versioned design that you can apply as-is or fork and adapt for your specific requirements.
+- **Community best practices** — Patterns are contributed and reviewed by the Layer5 community, including platform engineers, SREs, and service mesh practitioners.
+- **Cross-technology compatibility** — Patterns target Kubernetes workloads and support a wide range of CNCF projects, including Istio, Linkerd, Prometheus, and more.
+- **Composability** — Patterns can be combined. Import multiple patterns into a single Kanvas design and layer them to build complex architectures.
+
+## Categories of patterns
+
+Patterns in the Layer5 Catalog are organized by use case:
+
+- **Traffic management** — Canary deployments, traffic splitting, circuit breaking, retries, and timeouts for service-to-service communication.
+- **Observability** — Integrations for distributed tracing with Jaeger, metrics collection with Prometheus, and log aggregation.
+- **Security** — mTLS policies, network policies, authorization rules, and certificate management with cert-manager.
+- **Deployments** — Deployment strategies such as blue/green, rolling updates, and multi-cluster federation.
+- **Databases and storage** — Patterns for PostgreSQL (including CloudNativePG), MySQL with persistent volumes, and stateful workloads on Kubernetes.
+- **API gateways** — Configurations for Ambassador Edge Stack, Traefik, and Istio ingress gateways.
+
+## Using patterns in Kanvas
+
+<Steps>
+  <Step title="Open the Catalog">
+    In Kanvas, click **Catalog** in the left navigation panel, or visit [cloud.layer5.io/catalog](https://cloud.layer5.io/catalog) directly.
+  </Step>
+  <Step title="Browse or search">
+    Use the search bar or browse by category to find a pattern that matches your use case.
+  </Step>
+  <Step title="Import into your design">
+    Click **Import** on any pattern to add it to your active Kanvas design. The pattern's components appear on the canvas and are ready to configure.
+  </Step>
+  <Step title="Customize for your environment">
+    Edit component properties, adjust labels and namespaces, and connect the pattern's components to the rest of your design.
+  </Step>
+  <Step title="Deploy to your cluster">
+    Use Kanvas Operator Mode to deploy the completed design to your connected Kubernetes cluster.
+  </Step>
+</Steps>
+
+## Contributing a pattern
+
+Anyone can publish a pattern to the Layer5 Catalog. Design your infrastructure in Kanvas, then use the **Publish** action to submit it for community review. Published patterns are attributed to their authors and appear in the public catalog.
+
+<Note>
+  The cloud native patterns collection is also available as a book: _Service Mesh Patterns_ covers 30 patterns with detailed explanations and Meshery-based implementation examples. See [learn/workshops](/learn/workshops) for related labs.
+</Note>
